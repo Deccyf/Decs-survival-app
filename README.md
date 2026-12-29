@@ -6,7 +6,8 @@ A self-sufficiency and first aid app for a group of households, based on UK guid
 
 ## What's in it
 
-- First aid and household emergency lessons, with animations, quizzes and scenarios
+- Home shows what to do now: this month's get-ready jobs, or today's jobs once Day 1 is set
+- First aid and survival lessons, grouped by what's wrong or what you're trying to do, with animations, quizzes and scenarios
 - An Emergency button that asks if you can get through to 999. Yes gives the usual steps, your address and a timeline for the ambulance crew. No gives steps that don't wait for an ambulance, then what to do over the next hours. Both can read themselves aloud, and CPR keeps its own beat
 - The plan, a page for each home, a day-by-day tracker, a job rota and a practice day
 - Stores, a shopping list, meals, use-by dates and checklists
@@ -44,6 +45,12 @@ A self-sufficiency and first aid app for a group of households, based on UK guid
 | `art.js`, `house.js`, `tools.js` | Drawings |
 | `game.js` | The game |
 | `cards.js`, `shop.js` | Cards and shopping list |
+
+## How it's organised
+
+There are six tabs: Home, Plan, Map, Skills, First aid and Stores. Each section has up to five tabs of its own, and a tab with more than one page shows them as a second row. The Search page lists every page.
+
+All of that comes from three tables near the top of the script in `index.html`. `PG` names each page and says what it's for, `SEC` puts pages into sections and tabs, and `GA` and `GS` group the lessons. Change those and the menus, Search and "Next lesson" links follow.
 
 ## Make a change
 
