@@ -1,0 +1,64 @@
+# Survival app
+
+A self-sufficiency and first aid app for a group of households, based on UK guidance. It works offline and installs on phones and computers.
+
+> **The first aid hasn't been checked by a clinician.** It follows published UK guidance, but it doesn't replace training. In an emergency, call 999.
+
+## What's in it
+
+- First aid and household emergency lessons, with animations, quizzes and scenarios
+- An Emergency button with one step at a time, a CPR beat and timers
+- The plan, a page for each home, a day-by-day tracker, a job rota and a practice day
+- Stores, a shopping list, meals, use-by dates and checklists
+- Growing calendar, crop planner, rainwater planner and wild food guide
+- "Could we survive?", a game that uses the group's own numbers
+- Three sets of cards to swipe through or print
+
+## Folders
+
+| Path | What it is |
+| --- | --- |
+| `src/` | The files to edit. Plain HTML, CSS and JavaScript, with no packages to install |
+| `docs/` | The finished app, made by `build.py`. Don't edit it by hand |
+| `build.py` | Turns `src/` into `docs/` |
+
+| File in `src/` | What it holds |
+| --- | --- |
+| `index.html` | Styles, page layouts, most of the app's logic and the first set of first aid lessons |
+| `more.js`, `adult.js` | First aid lessons, scenarios, sources and the Emergency button's choices |
+| `survive.js` | The plan, survival skills, checklists and growing calendar |
+| `extra.js` | More skills, meals, wild food and the practice day |
+| `long.js` | Long-term skills, the day-by-day tracker and crops |
+| `ready.js` | "Get ready" jobs, the job rota's jobs, search words and more lessons |
+| `homes.js` | Hospitals, flood areas and routes for each home |
+| `films.js`, `films2.js`, `films3.js` | Animations |
+| `art.js`, `house.js`, `tools.js` | Drawings |
+| `game.js` | The game |
+| `cards.js`, `shop.js` | Cards and shopping list |
+
+## Make a change
+
+1. Edit the files in `src/`.
+2. Run `python3 build.py`. It needs Python 3.8 or later and nothing else.
+3. Open `docs/index.html` to check it.
+4. Commit both `src/` and `docs/`.
+
+The three card PDFs are made separately, so they don't update when the lessons or plan change.
+
+## Put it online
+
+Host the contents of `docs/` on any site that uses https. Then open it on each phone and choose Add to Home Screen or Install.
+
+With GitHub Pages: open the repository's Settings, choose Pages, and publish from the `main` branch and the `/docs` folder.
+
+`src/` is the version that runs inside Claude, where saving PDFs and sharing with the group work differently.
+
+## Good to know
+
+- Progress, stores, notes and household info stay on each device. None of it is in this repository.
+- Don't commit backup codes from the app. They can include allergies, medicines and house notes.
+- The guidance was last checked on 29 December 2026.
+- The plan, homes and routes are written for one group. To use the app for your own, change `src/survive.js` and `src/homes.js`, and the home names in `src/index.html`. The map is drawn in `src/house.js`.
+- The font is Archivo, under the licence in `src/assets/archivo-LICENSE.txt`.
+
+Made with Claude.

@@ -1,0 +1,22 @@
+SURVIVAL APP - OFFLINE COPY
+
+Use it straight away
+  Computer or USB stick: open index.html in any browser. No internet needed.
+  Android: copy index.html to the phone and open it with Chrome.
+  iPhone or iPad: opening the file on its own won't work properly. Use the way below.
+
+Install it as a proper app on any phone or computer
+  1. Upload everything in this folder to its own folder on a website you control
+     that uses https, for example yoursite.com/survival/
+  2. Open that address on each device while online.
+  3. iPhone: Share, then Add to Home Screen. Android or computer: choose Install.
+  4. Open it once from the new icon. After that it works without a connection.
+
+Good to know
+  - Anyone with the web address could read the plan, including your meeting places.
+    Edit those first, or put a password on the folder.
+  - Progress, games, stores, notes and household info stay on each device. They aren't shared.
+  - To move your progress, use "Back up or move my data" at the bottom of Home.
+  - The three card PDFs are in this folder. Keep them beside index.html so the
+    Cards page can open them for printing.
+  - iPhones can clear an app's saved data, so keep a backup code and the printed cards.

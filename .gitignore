@@ -1,0 +1,12 @@
+# Computer clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+.vscode/
+.idea/
+
+# Never commit these: backup codes can hold allergies, medicines and house notes
+private/
+*backup-code*
+*.zip
