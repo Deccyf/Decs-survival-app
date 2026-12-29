@@ -12,7 +12,7 @@ A self-sufficiency and first aid app for a group of households, based on UK guid
 - The plan, a page for each home, a day-by-day tracker, a job rota and a practice day
 - Stores, a shopping list, meals, use-by dates and checklists
 - Growing calendar, crop planner, rainwater planner and wild food guide
-- "Could we survive?", a game that uses the group's own numbers
+- "Could we survive?", a game. Pack a handcart, walk 186 miles from Leicester to the farm, pick up friends on the way, then last a year. It has 78 questions drawn from the lessons, about 100 random events, and links that let a friend play the same trail with the same luck
 - A care record for looking after someone: one tap notes the time, and it works out danger signs and what's overdue
 - Four sets of cards to swipe through or print, including one for when nobody can come
 - A map with GPS, your homes and the nearest A&Es. Save an area on wifi, then see where you are and search it with no signal
@@ -43,7 +43,8 @@ A self-sufficiency and first aid app for a group of households, based on UK guid
 | `homes.js` | Hospitals, flood areas and routes for each home, and the map areas people can save |
 | `films.js`, `films2.js`, `films3.js` | Animations |
 | `art.js`, `house.js`, `tools.js` | Drawings |
-| `game.js` | The game |
+| `game.js` | The game: rules, questions and screens |
+| `trail.js` | The road in the game: route, packing list, random events and scenery |
 | `cards.js`, `shop.js` | Cards and shopping list |
 
 ## How it's organised
