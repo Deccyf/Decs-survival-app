@@ -12,6 +12,7 @@ A self-sufficiency and first aid app for a group of households, based on UK guid
 - Stores, a shopping list, meals, use-by dates and checklists
 - Growing calendar, crop planner, rainwater planner and wild food guide
 - "Could we survive?", a game that uses the group's own numbers
+- A care record for looking after someone: one tap notes the time, and it works out danger signs and what's overdue
 - Four sets of cards to swipe through or print, including one for when nobody can come
 - A short welcome on the first visit, and settings for your home and text size
 
@@ -28,6 +29,7 @@ A self-sufficiency and first aid app for a group of households, based on UK guid
 | `index.html` | Styles, page layouts, most of the app's logic and the first set of first aid lessons |
 | `more.js`, `adult.js` | First aid lessons, scenarios, sources and the Emergency button's choices |
 | `emerg.js` | The Emergency screens, and what changes in each lesson when nobody can come |
+| `care.js` | The care record and its danger signs |
 | `survive.js` | The plan, survival skills, checklists and growing calendar |
 | `extra.js` | More skills, meals, wild food and the practice day |
 | `long.js` | Long-term skills, the day-by-day tracker and crops |
