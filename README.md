@@ -15,6 +15,7 @@ A self-sufficiency and first aid app for a group of households, based on UK guid
 - A care record for looking after someone: one tap notes the time, and it works out danger signs and what's overdue
 - Four sets of cards to swipe through or print, including one for when nobody can come
 - A map with GPS, your homes and the nearest A&Es. Save an area on wifi, then see where you are and search it with no signal
+- A compass, with the sun and stars to check it by
 - A short welcome on the first visit, and settings for your home, text size and battery saver
 
 ## Folders
@@ -32,6 +33,7 @@ A self-sufficiency and first aid app for a group of households, based on UK guid
 | `emerg.js` | The Emergency screens, and what changes in each lesson when nobody can come |
 | `care.js` | The care record and its danger signs |
 | `map.js` | The offline map, GPS and saved places |
+| `compass.js` | The compass, and where the sun and Plough are |
 | `survive.js` | The plan, survival skills, checklists and growing calendar |
 | `extra.js` | More skills, meals, wild food and the practice day |
 | `long.js` | Long-term skills, the day-by-day tracker and crops |
