@@ -13,6 +13,7 @@ A self-sufficiency and first aid app for a group of households, based on UK guid
 - Growing calendar, crop planner, rainwater planner and wild food guide
 - "Could we survive?", a game that uses the group's own numbers
 - Three sets of cards to swipe through or print
+- A short welcome on the first visit, and settings for your home and text size
 
 ## Folders
 
@@ -50,6 +51,8 @@ The three card PDFs are made separately, so they don't update when the lessons o
 Host the contents of `docs/` on any site that uses https. Then open it on each phone and choose Add to Home Screen or Install.
 
 With GitHub Pages: open the repository's Settings, choose Pages, and publish from the `main` branch and the `/docs` folder.
+
+If you host it at a different address, change `SITE` at the top of `build.py` first, so shared links show their picture.
 
 `src/` is the version that runs inside Claude, where saving PDFs and sharing with the group work differently.
 

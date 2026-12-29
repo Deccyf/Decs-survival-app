@@ -14,6 +14,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SRC, OUT = ROOT / 'src', ROOT / 'docs'
 ASSETS = SRC / 'assets'
+# Where the site is hosted. Shared links need the full address to show their picture.
+SITE = 'https://deccyf.github.io/Decs-survival-app/'
+TITLE = 'Survival app'
+ABOUT = 'Plans, first aid and survival skills for our group. Works with no signal once it’s on your phone.'
 # Name in src/ -> name people see when they open it for printing
 PDFS = {
     'first-aid-cards.pdf': 'First aid cards.pdf',
@@ -36,6 +40,13 @@ def main():
     font = base64.b64encode((ASSETS / 'archivo.woff2').read_bytes()).decode()
     head = (
         '<meta name="robots" content="noindex,nofollow">'
+        f'<meta name="description" content="{ABOUT}">'
+        f'<meta property="og:type" content="website"><meta property="og:title" content="{TITLE}">'
+        f'<meta property="og:description" content="{ABOUT}"><meta property="og:url" content="{SITE}">'
+        f'<meta property="og:image" content="{SITE}preview.jpg">'
+        '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+        '<meta property="og:image:alt" content="A house cut open, with a sick room, a workshop and a cellar full of jars">'
+        '<meta name="twitter:card" content="summary_large_image">'
         '<meta name="theme-color" content="#14293b">'
         '<link rel="manifest" href="manifest.webmanifest">'
         '<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">'
@@ -59,7 +70,7 @@ def main():
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir()
     (OUT / 'index.html').write_text(page, encoding='utf-8')
-    for name in ('icon-192.png', 'icon-512.png', 'READ ME FIRST.txt'):
+    for name in ('icon-192.png', 'icon-512.png', 'preview.jpg', 'READ ME FIRST.txt'):
         shutil.copy(ASSETS / name, OUT / name)
     for source, name in PDFS.items():
         shutil.copy(SRC / source, OUT / name)
