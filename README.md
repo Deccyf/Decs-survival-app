@@ -14,7 +14,8 @@ A self-sufficiency and first aid app for a group of households, based on UK guid
 - "Could we survive?", a game that uses the group's own numbers
 - A care record for looking after someone: one tap notes the time, and it works out danger signs and what's overdue
 - Four sets of cards to swipe through or print, including one for when nobody can come
-- A short welcome on the first visit, and settings for your home and text size
+- A map with GPS, your homes and the nearest A&Es. Save an area on wifi, then see where you are and search it with no signal
+- A short welcome on the first visit, and settings for your home, text size and battery saver
 
 ## Folders
 
@@ -30,11 +31,12 @@ A self-sufficiency and first aid app for a group of households, based on UK guid
 | `more.js`, `adult.js` | First aid lessons, scenarios, sources and the Emergency button's choices |
 | `emerg.js` | The Emergency screens, and what changes in each lesson when nobody can come |
 | `care.js` | The care record and its danger signs |
+| `map.js` | The offline map, GPS and saved places |
 | `survive.js` | The plan, survival skills, checklists and growing calendar |
 | `extra.js` | More skills, meals, wild food and the practice day |
 | `long.js` | Long-term skills, the day-by-day tracker and crops |
 | `ready.js` | "Get ready" jobs, the job rota's jobs, search words and more lessons |
-| `homes.js` | Hospitals, flood areas and routes for each home |
+| `homes.js` | Hospitals, flood areas and routes for each home, and the map areas people can save |
 | `films.js`, `films2.js`, `films3.js` | Animations |
 | `art.js`, `house.js`, `tools.js` | Drawings |
 | `game.js` | The game |
@@ -48,6 +50,10 @@ A self-sufficiency and first aid app for a group of households, based on UK guid
 4. Commit both `src/` and `docs/`.
 
 The three card PDFs are made separately, so they don't update when the lessons or plan change.
+
+## Map data
+
+The map uses [OpenFreeMap](https://openfreemap.org) tiles, made with the [OpenMapTiles](https://www.openmaptiles.org/) layout from [OpenStreetMap](https://www.openstreetmap.org/copyright) data. OpenFreeMap allows saving areas for offline use up to 3,000 tiles and 50 MB per download, with 4 requests at a time, started by the person using the app. `map.js` keeps to that, so keep any area you add to `homes.js` small. The credit on the map has to stay.
 
 ## Put it online
 
