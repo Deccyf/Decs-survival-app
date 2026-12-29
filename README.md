@@ -2,12 +2,12 @@
 
 A self-sufficiency and first aid app for a group of households, based on UK guidance. It works offline and installs on phones and computers.
 
-> **The first aid hasn't been checked by a clinician.** It follows published UK guidance, but it doesn't replace training. In an emergency, call 999.
+> **The first aid hasn't been checked by a clinician.** It follows published guidance, mostly from the UK, but it doesn't replace training. The steps for when you can't reach 999 lean on Red Cross and mountain rescue guidance, some of it written for trained rescuers. In an emergency, call 999.
 
 ## What's in it
 
 - First aid and household emergency lessons, with animations, quizzes and scenarios
-- An Emergency button with one step at a time, a CPR beat and timers
+- An Emergency button that asks if you can get through to 999. Yes gives the usual steps, your address and a timeline for the ambulance crew. No gives steps that don't wait for an ambulance, then what to do over the next hours. Both can read themselves aloud, and CPR keeps its own beat
 - The plan, a page for each home, a day-by-day tracker, a job rota and a practice day
 - Stores, a shopping list, meals, use-by dates and checklists
 - Growing calendar, crop planner, rainwater planner and wild food guide
@@ -27,6 +27,7 @@ A self-sufficiency and first aid app for a group of households, based on UK guid
 | --- | --- |
 | `index.html` | Styles, page layouts, most of the app's logic and the first set of first aid lessons |
 | `more.js`, `adult.js` | First aid lessons, scenarios, sources and the Emergency button's choices |
+| `emerg.js` | The Emergency screens, and what changes in each lesson when nobody can come |
 | `survive.js` | The plan, survival skills, checklists and growing calendar |
 | `extra.js` | More skills, meals, wild food and the practice day |
 | `long.js` | Long-term skills, the day-by-day tracker and crops |
