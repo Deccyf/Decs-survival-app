@@ -75,6 +75,7 @@ def main():
         shutil.copy(ASSETS / name, OUT / name)
     for source, name in PDFS.items():
         shutil.copy(SRC / source, OUT / name)
+    shutil.copytree(SRC / 'photos', OUT / 'photos')
     (OUT / '.nojekyll').touch()  # tells GitHub Pages to serve the files as they are
 
     icons = [
@@ -88,8 +89,11 @@ def main():
     (OUT / 'manifest.webmanifest').write_text(json.dumps(manifest, indent=1), encoding='utf-8')
 
     # A new version name makes installed copies fetch the update
-    files = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', *PDFS.values()]
+    files = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', *PDFS.values(),
+             *(f'photos/{p.name}' for p in sorted((SRC / 'photos').glob('*.webp')))]
     digest = hashlib.md5(page.encode())
+    for photo in sorted((SRC / 'photos').glob('*.webp')):
+        digest.update(photo.read_bytes())
     for source in PDFS:
         digest.update((SRC / source).read_bytes())
     (OUT / 'sw.js').write_text(SERVICE_WORKER % (digest.hexdigest()[:8], json.dumps(files)), encoding='utf-8')

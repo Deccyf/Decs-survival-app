@@ -33,6 +33,7 @@ A self-sufficiency and first aid app for a group of households, based on UK guid
 | `emerg.js` | The Emergency screens, and what changes in each lesson when nobody can come |
 | `care.js` | The care record and its danger signs |
 | `map.js` | The offline map, GPS and saved places |
+| `photos.js`, `photos/` | Real photos, who took them and their licences |
 | `compass.js` | The compass, and where the sun and Plough are |
 | `survive.js` | The plan, survival skills, checklists and growing calendar |
 | `extra.js` | More skills, meals, wild food and the practice day |
@@ -56,6 +57,10 @@ The three card PDFs are made separately, so they don't update when the lessons o
 ## Map data
 
 The map uses [OpenFreeMap](https://openfreemap.org) tiles, made with the [OpenMapTiles](https://www.openmaptiles.org/) layout from [OpenStreetMap](https://www.openstreetmap.org/copyright) data. OpenFreeMap allows saving areas for offline use up to 3,000 tiles and 50 MB per download, with 4 requests at a time, started by the person using the app. `map.js` keeps to that, so keep any area you add to `homes.js` small. The credit on the map has to stay.
+
+## Photos
+
+The photos come from [Wikimedia Commons](https://commons.wikimedia.org/) and belong to the people who took them. Each one keeps its own licence, listed in `src/photos.js` and in the app under "Where this comes from". They've been cropped and made smaller.
 
 ## Put it online
 
