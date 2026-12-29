@@ -21,6 +21,7 @@ ABOUT = 'Plans, first aid and survival skills for our group. Works with no signa
 # Name in src/ -> name people see when they open it for printing
 PDFS = {
     'first-aid-cards.pdf': 'First aid cards.pdf',
+    'no-help-cards.pdf': 'No help coming cards.pdf',
     'survival-cards.pdf': 'Survival cards.pdf',
     'home-cards.pdf': 'Home cards.pdf',
 }

@@ -12,7 +12,7 @@ A self-sufficiency and first aid app for a group of households, based on UK guid
 - Stores, a shopping list, meals, use-by dates and checklists
 - Growing calendar, crop planner, rainwater planner and wild food guide
 - "Could we survive?", a game that uses the group's own numbers
-- Three sets of cards to swipe through or print
+- Four sets of cards to swipe through or print, including one for when nobody can come
 - A short welcome on the first visit, and settings for your home and text size
 
 ## Folders

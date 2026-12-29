@@ -120,6 +120,7 @@ bright:()=>floor+f(R,'M20 122L60 98H110L74 122z')+c(142,34,13,HD)+l(Y,24,'M142 5
 flush:()=>r(110,16,54,44,W,5)+f(W,'M62 60h102l-14 34h-22v36H92V94Q66 88 62 60z')+f(J,'M26 14h40l-6 30H32z')+l(J,8,'M62 34Q86 36 90 62'),
 bucket:()=>f('#cfd8d3','M56 50h88l-12 80H68z')+r(46,34,108,18,Y,6)+l(K,4,'M62 60h76')+l('#8a6b45',9,'M76 104h48'),
 pit:()=>f('#8a6b45','M0 66h70v60h44V66h86v74H0z')+f('#4fb37c','M0 58h70v10H0zM114 58h86v10h-86z')+l(J,6,'M0 136H200')+ar(92,82,92,120)+t(152,46,20,'30 m')+l(W,3,'M114 52H196'),
+pit2:()=>f('#8a6b45','M0 46h70v38h44V46h86v94H0z')+f('#4fb37c','M0 38h70v10H0zM114 38h86v10h-86z')+r(0,122,200,18,'#4f9fd0',0)+l(J,4,'M14 130h22M54 134h20M120 130h22M164 134h20')+ar(92,90,92,117)+t(148,110,22,'1.5 m'),
 lidpit:()=>floor+r(56,102,88,16,'#b98a56',4)+l('#8a6b45',9,'M100 102V92')+f('#cfd8d3','M150 20l28 8-8 36-28-10z')+l('#8a6b45',9,'M150 44L128 6')+l('#8a6b45',7,'M150 72l-6 12M160 76l-4 14'),
 soap:()=>l(HD,26,'M0 104L78 78')+l(HD,26,'M200 104L122 78')+r(74,58,54,28,Y,10)+c(66,42,9,W)+c(88,34,12,W)+c(114,40,8,W)+c(136,48,10,W)+c(102,18,5,W),
 room:()=>r(16,14,168,116,'#cfd8d3',4)+r(24,22,72,48,'#00562e',2)+r(24,78,72,44,'#00562e',2)+r(104,22,72,100,Y,2)+c(128,82,10,HD)+c(152,88,8,SK)+l(R,16,'M118 108H162'),
@@ -152,7 +153,7 @@ FA.h={c,l,f,r,t,ar,floor,stand,eyes,tap,SK,HD,W,J,Y,K,R};FA.sc=A;
 FA.draw=(k)=>`<svg viewBox="0 0 200 140" aria-hidden="true" class="art"><rect width="200" height="140" style="fill:var(--sec,#00733f)"/>${A[k]?A[k]():''}</svg>`;
 FA.art={
 'sk-fire':['flames','crawl','feel','shut','phone','seal'],'sk-flood':['radio','off','upst','nocar','phone','soap'],'sk-power':['house','p105','torch','off','fridge','room'],'sk-fallout':['drop','house','centre','shower','shut','radio'],'sk-leave':['mapp','bag','off','seat','note','pin'],
-'sk-warm':['house','room','curtain','bed','layers','mug'],'sk-toilet':['flush','bucket','pit','pit','lidpit','soap'],'sk-signal':['phone','text','pin','whistle','eye','bright'],'sk-map':['mapp','compass','walk','rail','clock','stop'],
+'sk-warm':['house','room','curtain','bed','layers','mug'],'sk-toilet':['flush','bucket','pit','pit2','lidpit','soap'],'sk-signal':['phone','text','pin','whistle','eye','bright'],'sk-map':['mapp','compass','walk','rail','clock','stop'],
 'sk-forage':['sure','berry','shroom','hemlock','river','cook'],'sk-grow':['seedp','spring','trench','earth','blight','sack'],'sk-store':['tins','squash','dry','jam','tub','eye'],'sk-group':['meet','swap','shake','cupb','watch','cheer'],
 drown:['phone','buoy','listen','bchild','twohands','side'],gas:['out','off','phone','listenlie','out'],heat:['legsup','nocloth','cup','fan','clock','phone'],shock:['look','off','broom','listenlie','water'],
 check:['look','tap','phone','airway','listen','side','listenlie'],
