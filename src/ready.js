@@ -53,47 +53,6 @@ FA.jobs=['Children','Cooking','Water and washing','Children','Firewood','Growing
 FA.words={'baby-cpr':'not breathing newborn infant heart',"child-cpr":'not breathing toddler','adult-cpr':'cardiac arrest heart attack defibrillator','l-gas':'','off-water':'purify boil bleach drinking','off-dehyd':'diarrhoea vomiting sick bug','sk-toilet':'poo loo latrine sewage hygiene','sk-wash':'nappies laundry','sk-power':'blackout electricity candles torch','sk-fallout':'nuclear bomb attack radiation','sk-leave':'evacuate car escape','sk-warm':'cold heating winter','sk-kids':'babysitting crying toddler','sk-store':'preserve jam salt smoke pickle','sk-hens':'eggs poultry','sk-grow':'planting blight','sk-group':'security neighbours arguments','sk-signal':'999 sos phone','sk-map':'compass lost navigation','sk-repair':'leak roof plumbing window diy','lg-power':'solar battery generator electricity','lg-nurse':'fever flu ill isolation','lg-well':'teeth dentist blister period mental health','lg-grain':'flour harvest','lg-cook':'haybox stove kidney beans','lg-radio':'walkie talkie communication phone','lg-loss':'death burial grief funeral','off-birth':'pregnant labour delivery birth placenta','lg-pest':'mice slugs rabbits','lg-mend':'sewing shoes socks','lg-diet':'vitamins scurvy nutrition','off-bone':'fracture sprain splint','off-wound':'cut stitches clean','off-infect':'sepsis antibiotics pus'};
 {const{c,l,f,r,t,ar,floor,SK,HD,W,J,Y,K,R}=FA.h,G='#4fb37c',B='#b98a56',D='#8a6b45',S='#cfd8d3',A=FA.sc;
 Object.assign(A,{
-warmr:()=>r(40,20,120,46,S,6)+[56,74,92,110,128,146].map(x=>l(W,6,`M${x} 26V60`)).join('')+[0,1,2].map(i=>r(56,104-i*14,88,12,[R,Y,J][i],4)).join('')+l(Y,4,'M30 90q-8-9 0-18M170 90q-8-9 0-18'),
-allf:()=>floor+r(20,112,160,10,W,4)+c(48,62,15,SK)+l(R,28,'M70 74Q100 58 132 76')+l(SK,11,'M66 80L62 110')+l(J,15,'M134 80L128 108H156'),
-cupbaby:()=>l(HD,15,'M10 116Q60 128 84 104M190 116Q140 128 116 104')+c(100,74,30,SK)+l(K,3,'M86 74q5 5 10 0M106 74q5 5 10 0M95 90h10')+f(SK,'M72 100q28 20 56 0l6 22h-68z'),
-chest:()=>f(W,'M34 140q0-82 66-82t66 82z')+c(100,36,24,HD)+f(K,'M76 34a24 24 0 0 1 48 0q-24-14-48 0z')+f(Y,'M60 140q0-52 40-52t40 52z')+c(100,92,18,SK)+f(W,'M81 88a19 19 0 0 1 38 0z')+l(K,2.5,'M90 94q3 3 7 0M103 94q3 3 7 0M97 102h6'),
-cord:()=>c(56,56,18,SK)+f(W,'M34 78q24-14 46 0l6 46H30z')+l('#d9a0d0',8,'M82 100q24 26 44 2t36-6')+`<ellipse cx="166" cy="96" rx="22" ry="18" fill="#b5475a"/>`+l(S,5,'M112 24l24 34M136 24l-24 34')+c(108,20,7,'none')+l(R,7,'M100 14L150 66'),
-bagp:()=>f(J,'M54 44h92l8 84H46z')+f(W,'M62 34h76v16H62z')+`<ellipse cx="100" cy="92" rx="30" ry="22" fill="#b5475a"/>`+l('#d9a0d0',5,'M100 84q-10-14 6-26'),
-soak:()=>f(W,'M44 54h112l-12 66q-2 8-10 8H66q-8 0-10-8z')+`<ellipse cx="100" cy="56" rx="54" ry="12" fill="${J}"/>`+[[70,96],[88,106],[108,100],[128,106],[98,88],[118,84]].map(p=>c(p[0],p[1],8,'#7a3b34')).join('')+t(100,32,20,'overnight'),
-boil10:()=>r(52,56,96,60,S,8)+r(44,48,112,12,W,4)+l(S,8,'M150 74h24')+[70,100,130].map(x=>l(W,5,`M${x} 38q-7-9 0-18`)).join('')+f(R,'M84 134q-8-10 0-18q8 8 0 18zM116 134q-8-10 0-18q8 8 0 18z')+t(100,96,24,'10 min',K),
-box:()=>r(24,36,152,92,B,5)+r(34,46,132,72,Y,6)+r(66,58,68,50,S,6)+r(60,52,80,10,W,3)+l(D,4,'M40 56l12 10M42 86l12 6M150 58l10 12M148 92l12-6M80 114l10-4M112 114l12-4'),
-boxt:()=>r(30,56,92,70,B,5)+r(24,44,104,16,D,3)+c(156,62,28,W)+l(K,5,'M156 44V62L168 70')+t(156,114,20,'2-3 h'),
-jar:()=>r(66,40,68,88,W,10)+r(60,30,80,14,Y,4)+r(72,74,56,48,'#e6cf94',6)+[[86,90],[104,84],[114,104],[92,110],[104,98]].map(p=>c(p[0],p[1],5,W)).join(''),
-feedj:()=>r(94,52,62,78,W,10)+r(100,92,50,32,'#e6cf94',5)+f(S,'M20 28h44l-6 26H26z')+[[70,52],[80,62],[92,70],[106,78],[86,74]].map(p=>c(p[0],p[1],4,W)).join('')+l(S,7,'M60 36L88 24'),
-dbl:()=>r(70,24,64,106,W,10)+r(76,50,52,74,'#e6cf94',6)+l(R,5,'M70 88h64')+[[90,64],[108,72],[96,104],[114,96]].map(p=>c(p[0],p[1],6,W)).join('')+ar(160,104,160,54)+t(38,80,28,'x2'),
-dough:()=>floor+`<ellipse cx="100" cy="92" rx="58" ry="30" fill="#f1dcae"/>`+l(HD,20,'M6 40L58 78M194 40L142 78')+l('#d9b36c',4,'M80 86q20-14 40 0'),
-rise:()=>f(S,'M42 78h116l-14 50H56z')+f('#f1dcae','M50 78q50-62 100 0z')+l(W,4,'M46 74q54-68 108 0')+ar(100,34,100,10),
-loaf:()=>`<ellipse cx="100" cy="86" rx="70" ry="36" fill="#c98b45"/>`+l('#f1dcae',6,'M66 72l16 22M92 66l16 26M120 68l14 22')+[70,100,130].map(x=>l(W,4,`M${x} 40q-7-9 0-20`)).join(''),
-kitp:()=>r(28,44,144,84,R,8)+r(28,44,144,18,'#b5332b',6)+r(48,76,24,38,Y,3)+l(W,2,'M48 84h24M48 92h24M48 100h24')+l(S,4,'M90 74V114M104 74V114')+c(134,84,11,J)+c(131,84,2,K)+c(137,84,2,K)+c(150,106,9,W),
-stitch:()=>r(24,30,152,100,J,4)+l(K,3,'M60 96L120 62')+[0,1,2,3,4].map(i=>l(W,4,`M${62+i*13} ${84-i*7}l8 18`)).join('')+l(S,5,'M130 56L170 24')+l(W,2,'M170 24q20 20 0 50'),
-patch:()=>r(24,24,152,108,J,4)+r(66,44,68,64,Y,3)+[74,88,102,116].map(x=>l(K,3,`M${x} 40v9M${x} 103v9`)).join('')+[54,70,86].map(y=>l(K,3,`M62 ${y}h9M129 ${y}h9`)).join(''),
-darn:()=>f(W,'M70 12h48v62l40 20q12 14-4 26H92q-22-4-22-26z')+[0,1,2,3].map(i=>l(R,3,`M${78+i*10} 34V66M74 ${38+i*9}H112`)).join(''),
-bootw:()=>f(D,'M36 14h40v62q46 6 60 26v20H36z')+r(32,118,110,12,K,3)+r(150,86,40,30,Y,5)+t(170,106,12,'WAX',K)+l(W,4,'M96 66q14 2 24 12'),
-wt2:()=>[[44,Y],[112,R]].map(p=>r(p[0],48,44,84,p[1],8)+l(K,7,`M${p[0]+10} 48V14`)+r(p[0]+9,58,26,18,K,3)+l(K,3,`M${p[0]+12} 90h20M${p[0]+12} 99h20M${p[0]+12} 108h20`)).join(''),
-chan:()=>r(30,30,80,84,Y,8)+r(42,42,56,36,K,4)+t(70,70,28,'5',G)+l(K,4,'M46 92h48M46 101h48')+c(154,72,28,W)+l(K,5,'M154 54V72H154'),
-over:()=>r(16,28,112,58,W,10)+f(W,'M44 84l-8 22 30-22z')+t(72,64,24,'“Over”',K)+r(146,62,30,68,Y,6)+l(K,6,'M154 62V34'),
-hill:()=>f(G,'M0 130Q90 10 200 130z')+l(K,6,'M96 58V20')+c(96,44,0,K)+c(108,42,8,HD)+l(Y,14,'M108 56V74')+l(W,4,'M72 22q-12 14 0 28M60 14q-20 22 0 44M134 22q12 14 0 28M146 14q20 22 0 44'),
-kale:()=>floor+[50,100,150].map(x=>l(G,8,`M${x} 118V72`)+c(x-14,70,15,G)+c(x+14,70,15,G)+c(x,54,17,'#7ccf9f')).join(''),
-net:()=>floor+[60,100,140].map(x=>c(x,102,15,G)).join('')+`<path d="M24 118Q100 -14 176 118" fill="none" stroke="#fff" stroke-width="5"/>`+l(W,1.5,'M44 88L156 88M62 64H138M82 50V118M118 50V118M60 68V118M140 68V118M100 48V118'),
-garlic:()=>r(0,86,200,54,D,0)+[50,100,150].map(x=>f(W,`M${x-15} 118q0-20 15-34q15 14 15 34q-15 10-30 0z`)+l(G,6,`M${x} 84V52M${x} 70l-10-16`)).join('')+t(160,34,20,'OCT'),
-frame:()=>floor+f(B,'M24 118V84L176 62V118z')+f(J,'M20 82L180 58L170 34L34 58z')+l(W,4,'M34 58L170 34L180 58L20 82zM102 46l-2 24')+c(60,104,9,G)+c(100,102,10,G)+c(140,100,10,G),
-picks:()=>floor+l(G,9,'M70 118V50')+c(54,58,16,G)+c(88,58,16,G)+c(70,40,18,'#7ccf9f')+l(G,6,'M70 98L40 90')+l(SK,14,'M196 60L130 92')+f(G,'M100 86q16-16 30 4q-14 14-30-4z')+l(W,10,'M160 118V92')+l(G,5,'M160 92L150 70M160 92L170 70'),
-gap:()=>r(26,24,148,104,W,6)+r(26,24,148,24,R,6)+t(100,42,16,'MAR  APR  MAY')+f('#7a4f94','M84 74h32v-8q8-14-6-14q-10-10-20 0q-14 0-6 14z')+l(G,8,'M100 74V114M100 100l-20-16M100 100l20-16'),
-slug:()=>floor+f('#e0b04a','M34 112q6-22 36-22q44-14 56 4l14-20 12 6-10 22q-2 10-14 10z')+l('#e0b04a',4,'M142 78l4-20M148 80l14-14')+c(146,56,4,W)+c(164,64,4,W)+f(W,'M168 22a24 24 0 1 0 14 38a20 20 0 0 1-14-38z')+l(Y,5,'M20 40L40 48M20 60h20'),
-fence:()=>r(0,104,200,36,D,0)+[30,80,130,180].map(x=>l(B,8,`M${x} 24V128`)).join('')+l(W,2,'M20 36H190M20 52H190M20 68H190M20 84H190M20 100H190M46 28V122M62 28V122M96 28V122M112 28V122M146 28V122M162 28V122')+t(105,18,13,'90 cm'),
-hole:()=>r(0,0,200,112,B,0)+l(D,3,'M0 36H200M0 74H200M60 0V36M140 36V74M60 74V112')+f(K,'M80 112a20 24 0 0 1 40 0z')+l(S,4,'M84 104l12-12 6 14 10-14 6 14')+r(0,112,200,28,D,0)+t(160,100,18,'6 mm'),
-bin:()=>f(S,'M52 48h96l-8 82H60z')+r(44,36,112,14,W,4)+l(S,6,'M86 34q14-18 28 0')+l('#aab8b0',4,'M76 56l4 66M100 56v66M124 56l-4 66'),
-cloche:()=>floor+f(D,'M44 118q22-20 44 0z')+c(130,72,26,'none')+`<circle cx="124" cy="64" r="30" fill="none" stroke="#fff" stroke-width="7"/>`+l(W,10,'M146 86L176 116')+[[56,108],[68,104],[76,112]].map(p=>c(p[0],p[1],4,K)).join(''),
-check:()=>c(100,46,24,SK)+l(K,3,'M86 46q5 4 10 0M106 46q5 4 10 0')+f(J,'M58 140q0-60 42-60t42 60z')+c(164,40,20,W)+l(K,4,'M164 28V40L172 44'),
-sit:()=>floor+r(20,98,96,18,W,5)+c(40,84,12,SK)+f(J,'M54 98V88q0-8 10-8h44q8 0 8 8v10z')+c(150,56,14,HD)+l(Y,24,'M150 78V104')+l(HD,9,'M142 80L114 92'),
-candle:()=>floor+r(84,54,32,64,W,4)+l(K,3,'M100 54V44')+f(Y,'M100 46q-14-12 0-36q14 24 0 36z')+c(100,30,0,Y)+f(G,'M40 118q10-30 30-20q-8 18-30 20zM160 118q-10-30-30-20q8 18 30 20z'),
-sheet:()=>floor+r(26,86,148,28,W,14)+l(S,4,'M58 88v24M96 88v24M134 88v24')+r(104,58,46,22,Y,3)+l(K,3,'M112 66h30M112 73h20M126 80v10'),
-grave:()=>r(0,72,200,68,D,0)+f('#6b4a2c','M50 72q50-24 100 0z')+r(94,44,12,30,B,2)+r(70,18,60,30,B,3)+l(W,3,'M80 28h40M80 38h28')+l(J,5,'M172 60q10-8 20 0')+ar(40,84,40,118)+t(74,112,20,'1 m')});
+});
 Object.assign(FA.art,{'off-birth':['warmr','allf','cupbaby','chest','cord','bagp'],'lg-cook':['soak','boil10','kid10','box','boxt','cook'],'lg-bread':['jar','feedj','dbl','dough','rise','loaf'],'lg-mend':['layers','kitp','stitch','patch','darn','bootw'],'lg-radio':['radio','wt2','chan','over','hill','note'],'lg-winter':['kale','net','garlic','frame','picks','gap'],'lg-pest':['net','slug','fence','hole','bin','cloche'],'lg-loss':['check','sit','note','sheet','grave','candle']});
-A.kid10=()=>c(62,76,40,W)+l(K,6,'M62 50V76L80 86')+[[130,60],[152,66],[140,82],[162,88],[128,100],[150,106]].map(p=>`<ellipse cx="${p[0]}" cy="${p[1]}" rx="12" ry="8" fill="#9b2f2f"/>`).join('');
 }

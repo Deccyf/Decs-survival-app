@@ -42,7 +42,9 @@ A self-sufficiency and first aid app for a group of households, based on UK guid
 | `ready.js` | "Get ready" jobs, the job rota's jobs, search words and more lessons |
 | `homes.js` | Hospitals, flood areas and routes for each home, and the map areas people can save |
 | `films.js`, `films2.js`, `films3.js` | Animations |
-| `art.js`, `house.js`, `tools.js` | Drawings |
+| `kit.js`, `props.js` | The drawing kit: people who can be posed, everyday objects, places and light |
+| `scene1.js` to `scene4.js` | The step pictures, drawn with the kit |
+| `art.js`, `house.js`, `tools.js` | Older drawings, the house on Home, and pictures for the tools |
 | `game.js` | The game: rules, questions and screens |
 | `trail.js` | The road in the game: route, packing list, random events and scenery |
 | `cards.js`, `shop.js` | Cards and shopping list |
