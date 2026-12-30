@@ -42,9 +42,11 @@ A self-sufficiency and first aid app for a group of households, based on UK guid
 | `ready.js` | "Get ready" jobs, the job rota's jobs, search words and more lessons |
 | `homes.js` | Hospitals, flood areas and routes for each home, and the map areas people can save |
 | `films.js`, `films2.js`, `films3.js` | Animations |
+| `art/` | The 3D pictures: big ones, small ones for lists in `art/s/`, and the house in `art/house/` |
+| `pics3.js` | Which 3D picture goes with which step, and the labels drawn on top of each one |
 | `kit.js`, `props.js` | The drawing kit: people who can be posed, everyday objects, places and light |
-| `scene1.js` to `scene4.js` | The step pictures, drawn with the kit |
-| `art.js`, `house.js`, `tools.js` | Older drawings, the house on Home, and pictures for the tools |
+| `scene1.js` to `scene4.js` | The drawn version of every step picture. The 3D pictures were made from these |
+| `art.js`, `house.js`, `tools.js` | Show a 3D picture, or the drawing if battery saver is on or the picture is missing |
 | `game.js` | The game: rules, questions and screens |
 | `trail.js` | The road in the game: route, packing list, random events and scenery |
 | `cards.js`, `shop.js` | Cards and shopping list |
@@ -62,7 +64,13 @@ All of that comes from three tables near the top of the script in `index.html`. 
 3. Open `docs/index.html` to check it.
 4. Commit both `src/` and `docs/`.
 
-The three card PDFs are made separately, so they don't update when the lessons or plan change.
+The four card PDFs are made separately, so they don't update when the lessons, pictures or plan change.
+
+## The pictures
+
+The step pictures, the meals and the house on Home are 3D pictures, made in [Blender](https://www.blender.org/) from the drawings in `scene1.js` to `scene4.js`. The app saves them in the background the first time it's opened, about 21 MB, so they work with no signal. Settings shows how far it's got. Battery saver uses the drawings instead.
+
+Changing a drawing doesn't change its 3D picture. To go back to the drawing for one step, take its line out of `i` in `pics3.js`.
 
 ## Map data
 

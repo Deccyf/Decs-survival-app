@@ -30,7 +30,12 @@ FA.h={c,l,f,r,t,ar,floor,stand,eyes,tap,SK,HD,W,J,Y,K,R};FA.sc=A;
 // FA.bg says where a drawing happens. true means the drawing brings its own place with it.
 FA.bg={};const base='<rect class="b0" width="200" height="140" style="fill:var(--sec,#00733f)"/>';
 FA.wrap=(s,b)=>`<svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="art">${base}${b===true?'':typeof b==='function'?b():b?`<rect class="bk" width="200" height="140" fill="${b}"/>`:k_.studio()}${s}</svg>`;
-FA.draw=k=>FA.wrap(A[k]?A[k]():'',FA.bg[k]);
+// The drawn version. The second value is the lesson it's for, which decides who is in the picture.
+FA.alt={};FA.sketch=(k,id)=>{if(FA.alt[k])return FA.alt[k]();k_.cast(id||'p-'+k);return FA.wrap(A[k]?A[k]():'',FA.bg[k])};
+// The HD version: a picture rendered in 3D, with its labels as live text on top so they're always sharp.
+// Battery saver uses the drawing, and so does any picture that isn't on this device yet. big is for anything wider than a thumbnail.
+FA.draw=(k,id,big)=>{const a=FA.a3,q=a&&!document.documentElement.hasAttribute('data-bs')&&(a.i[k+'@'+(id||'')]||a.k[k]);return q?`<svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="art a3" data-k="${k}" data-l="${id||''}"><rect class="b3" width="200" height="140"/><image href="art/${big?'':'s/'}${a.f[q[0]]}.webp" width="200" height="140" preserveAspectRatio="none"/>${a.o[q[1]]}</svg>`:FA.sketch(k,id)};
+document.addEventListener('error',e=>{const t=e.target,s=t?.tagName==='image'&&t.closest?.('.a3,.fv');if(!s)return;const k=s.dataset.k,d=document.createElement('div'),f=!k&&s.closest('[data-film]')?.dataset.film;if(k){d.innerHTML=FA.sketch(k,s.dataset.l);s.replaceWith(d.firstChild)}else if(f)t.parentNode.innerHTML=FA.poster(f,1)},true);
 FA.art={
 'sk-fire':['flames','crawl','feel','shut','phone','seal'],'sk-flood':['radio','off','upst','nocar','phone','soap'],'sk-power':['house','p105','torch','off','fridge','room'],'sk-fallout':['drop','house','centre','shower','shut','radio'],'sk-leave':['mapp','bag','off','seat','note','pin'],
 'sk-warm':['house','room','curtain','bed','layers','mug'],'sk-toilet':['flush','bucket','pit','pit2','lidpit','soap'],'sk-signal':['phone','text','pin','whistle','eye','bright'],'sk-map':['mapp','compass','walk','rail','clock','stop'],

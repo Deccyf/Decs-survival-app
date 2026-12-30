@@ -27,10 +27,10 @@ PDFS = {
 }
 
 SERVICE_WORKER = """// Keeps the whole app on the device. The version changes with each new build.
-const V='survival-%s',F=%s;
+const V='survival-%s',P='survival-art',F=%s;
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('survival-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;e.respondWith(caches.open(V).then(c=>c.match(e.request,{ignoreSearch:true})).then(r=>r||fetch(e.request)).catch(()=>caches.match('index.html')))});
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('survival-')&&x!==V&&x!==P).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;if(u.pathname.includes('/art/'))return e.respondWith(caches.open(P).then(c=>c.match(u.origin+u.pathname).then(r=>r||fetch(e.request))));e.respondWith(caches.open(V).then(c=>c.match(e.request,{ignoreSearch:true})).then(r=>r||fetch(e.request)).catch(()=>caches.match('index.html')))});
 """
 
 
@@ -76,6 +76,7 @@ def main():
     for source, name in PDFS.items():
         shutil.copy(SRC / source, OUT / name)
     shutil.copytree(SRC / 'photos', OUT / 'photos')
+    shutil.copytree(SRC / 'art', OUT / 'art')  # the page saves these on the device itself, a few at a time
     (OUT / '.nojekyll').touch()  # tells GitHub Pages to serve the files as they are
 
     icons = [
