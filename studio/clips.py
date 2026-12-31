@@ -67,7 +67,7 @@ clip('sip','sip@off-dehyd',dens([.10,.05,.018,0],6),p=lambda q:dict(off=q),rest=
 ST=dens([(0,.55),(.25,.2),(.5,-.2),(.75,-.55),(1.0,.0)],9)
 clip('ups','upst@sk-flood',ST,p=lambda q:dict(st=q[0]-.3,sp=q[1]),rest=ST[0])
 WK=[(-.05,.55),(.10,.1),(.25,-.4),(.40,-.55),(.55,0),(.70,.55)];WK=dens(WK,11)
-clip('out','out@gas',WK,p=lambda q:dict(go=q[0]*.62,sp=q[1],door=-158),rest=WK[0])
+clip('out','out@gas',WK,p=lambda q:dict(go=q[0]*.62,sp=q[1],door=-24),rest=WK[0])
 clip('sht','shut@sk-fire',dens([-58,-46,-34,-20,-7],8),p=lambda q:dict(open=q),rest=-34)
 def jk(q):
     a=[(0,0,0),(.022,.012,5),(-.014,.018,-6),(.010,-.010,3)][q]
