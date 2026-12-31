@@ -1,0 +1,55 @@
+# Makes the app's pictures. Runs only when this branch changes, and puts the results on the branch "pictures-out".
+name: Make the pictures
+on:
+  push:
+    branches: [picture-maker]
+permissions:
+  contents: read
+concurrency:
+  group: pictures
+  cancel-in-progress: true
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      list: ${{ steps.p.outputs.list }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - id: p
+        run: echo "list=$(python3 studio/plan.py)" >> "$GITHUB_OUTPUT"
+  make:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        share: ${{ fromJSON(needs.plan.outputs.list) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: bash setup.sh
+      - run: bash studio/run.sh ${{ matrix.share }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'share-${{ matrix.share }}', path: share, retention-days: 2, if-no-files-found: ignore}
+  collect:
+    needs: make
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'share-*', path: got, merge-multiple: true}
+      - name: Put the pictures on their own branch
+        run: |
+          ls got | wc -l
+          mkdir /tmp/o && cp -r got/. /tmp/o/
+          cd /tmp/o && git init -q -b pictures-out && git add -A
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -q -m "Pictures made from ${GITHUB_SHA::7}"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" pictures-out
