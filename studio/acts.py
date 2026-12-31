@@ -16,7 +16,7 @@ def cpr(h,v,yaw=0,dist=.27,press=.0,head=(0,16,0),c=None):
     return h.go()
 def cpr1(h,v,yaw=0,dist=.24,press=0,head=(0,16,0),other=None):
     """one hand, for a child"""
-    c=v.sternum();F=flatdir(yaw);rt=np.cross(F,UPV);over(h,c+UPV*.02,yaw,dist,1.0,head,.7);h.hand('L',c+UPV*(.010-press),nrm(F*.9+rt*.25-UPV*.2),nrm(-UPV-F*.12),nrm(-rt*.8-F*.5),'flat',palmk=.20,curl=((6,6,8,10),3,(14,4,4)))
+    c=v.sternum()+v.X*v.h*.016;F=flatdir(yaw);rt=np.cross(F,UPV);over(h,c+UPV*.02,yaw,dist,1.0,head,.7);h.hand('L',c+UPV*(.010-press),nrm(F*.9+rt*.25-UPV*.2),nrm(-UPV-F*.12),nrm(-rt*.8-F*.5),'flat',palmk=.20,curl=((6,6,8,10),3,(14,4,4)))
     o=other if other is not None else v.lm('brow')+UPV*.012;h.hand('R',o,nrm(F*.6-rt*-.5-UPV*.15),-UPV,nrm(rt*.9-F*.3),'flat',palmk=.6);return h.go()
 def breath(h,v,yaw=0,dist=.22,gap=.012,pinch=True,small=False):
     """mouth to mouth, one hand pinching the nose and the other lifting the chin"""
