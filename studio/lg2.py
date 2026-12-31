@@ -38,7 +38,7 @@ def _(s,L): desk(s,(.05,.34,.62),(.0,.12,.0),44,'#a9957c','WoodFloor034');statio
 # ---- nursing at home
 @pic('ward@lg-nurse')
 def _(s,L):
-    s.cam((.55,1.30,1.55),(.02,.72,-.75),38);living(s,0,win=.95,back=-1.75,sofa=False,tab=False,plant=False,pic=False);bed(s,(-.25,0,-1.05),1.95,.95,.46);p=grown(s,'eve',face=('closed',)).lie((-1.10,0,-1.05),0,-6,floor=.460,drop=True,hd=.085);pillow(s,(-1.02,.455,-1.05),(.42,.64),.13,'#e9e4d8');p.dress(floor=None);blanket(s,p,(.05,.86,-1.03),(1.65,1.25),'#a8b7a0',0,floor=.475);s.model('small_wooden_table_01',(1.02,0,-.95),90,size=.60);t=s.dims('small_wooden_table_01');y=t[2]*.60/max(t);tumbler(s,(1.0,y,-.90),.7);bowl(s,(1.05,y,-1.10),.08,.05);L.tag((150,18),'Window open',11)
+    s.cam((.55,1.30,1.55),(.02,.72,-.75),38);living(s,0,win=.95,back=-1.75,sofa=False,tab=False,plant=False,pic=False);bed(s,(-.25,0,-1.05),1.95,.95,.46);p=grown(s,'eve',face=('closed',)).lie((-1.10,0,-1.05),0,-6,floor=.460,drop=True,hd=.085);pillow(s,(-1.02,.455,-1.05),(.42,.64),.13,'#e9e4d8');p.dress(floor=None,shoes=False,hide=feet());blanket(s,[undersheet(p,.475)],(.05,.86,-1.03),(1.65,1.25),'#a8b7a0',0,floor=.475);s.model('small_wooden_table_01',(1.02,0,-.95),90,size=.60);t=s.dims('small_wooden_table_01');y=t[2]*.60/max(t);tumbler(s,(1.0,y,-.90),.7);bowl(s,(1.05,y,-1.10),.08,.05);L.tag((150,18),'Window open',11)
 @pic('maskp@lg-nurse',sub=1)
 def _(s,L):
     s.cam((-.05,1.56,.62),(.01,1.42,-.36),46);living(s,0,win=1.0,sofa=False,tab=False,plant=False,pic=False);p=grown(s,'joy').stand((0,0,-.42),-6);cl=flat('#7fb3cf',.75);p.cut(lambda C:(C[:,1]>6.25)&(C[:,1]<7.12-.0*C[:,0])&(C[:,2]>.55)&(np.abs(C[:,0])<.72),.12*p.unit,cl,it=8,thick=.0016)
@@ -221,7 +221,7 @@ def _(s,L):
     s.cam((.35,1.15,.55),(-.42,.62,-.72),44);living(s,1,win=1.05,back=-1.75,sofa=False,tab=False,plant=False,pic=False,fill=.8);bed(s,(-.10,0,-.75),1.95,.95,.46);p=grown(s,'pat',face=('closed',)).lie((-.98,0,-.75),0,-8,floor=.460,drop=True,hd=.085);pillow(s,(-.90,.455,-.75),(.42,.64),.13,'#e9e4d8');h=grown(s,'mei',face=('down',('worry',.4))).stand((-.42,0,-1.36),-8,lean=34,head=(0,10,0));T={'L':p.lm('chest')+A([.05,.05,0])};bring(h,T,.95,.35);h.hand('L',T['L'],None,-UPV,None,'flat');h.go();p.dress(floor=None);blanket(s,p,(.28,.86,-.73),(1.35,1.25),'#a8b7a0',0,floor=.475);h.dress(floor=None);L.tag((152,122),'1 minute',12)
 @pic('sit@lg-loss')
 def _(s,L):
-    s.cam((.05,1.20,1.55),(.0,.76,-.60),40);living(s,2,win=1.35,back=-1.75,sofa=False,tab=False,plant=False,pic=False,fill=.8);s.model('sofa_02',(0,0,-.95),0);a=grown(s,'ann',face=('down',('worry',.6))).sit((-.20,.42,-.72),10,lean=8,head=(0,18,-6));b=grown(s,'joy',face=('down',)).sit((.30,.42,-.72),-16,lean=6,head=(-22,12,0));b.hand('R',a.lm('shL')+A([.04,-.02,-.05]),None,A([-1,0,.4]),None,'flat');b.go();a.dress(floor=None);b.dress(floor=None)
+    s.cam((.05,1.20,1.55),(.0,.76,-.60),40);living(s,2,win=1.35,back=-1.75,sofa=False,tab=False,plant=False,pic=False,fill=.8);s.model('sofa_02',(0,0,-.95),0);a=grown(s,'ann',face=('down',('worry',.6))).sit((-.20,.42,-.72),10,lean=8,head=(0,18,-6));b=grown(s,'joy',face=('down',)).sit((.30,.42,-.72),-16,lean=6,head=(-22,12,0));b.hand('R',a.lm('shL')+A([.0,.030,-.01]),A([-.9,.1,.45]),A([-.15,-1,.0]),A([.2,-.8,-.9]),'relax');b.go();a.dress(floor=None);b.dress(floor=None)
 @pic('note@lg-loss')
 def _(s,L): desk(s,(.05,.34,.44),(.0,.015,.0),44,'#c2a58d',win=-.6);paper(s,(-.04,.002,.02),.19,.24,5,['Full name','Date and time','Where','What happened','Who was there'],'lossn',fs=32);biro(s,(.085,.005,.09),(-.7,0,-.5));candle(s,(.16,0,-.08),.10)
 def candle(s,at,h,r=.022,lit=True):
@@ -232,11 +232,20 @@ def _(s,L):
     desk(s,(.08,.42,.70),(.0,.06,.0),42,'#c2a58d',win=.6);[folded(s,(-.08,i*.050,-.02),(4,2)[i],.36,.27,.050,'#f3f1ea',2,seed=i) for i in range(2)]
     def f(d,q,I): d.rectangle([0,0,I.width,I.height],fill='#fbf8ef');ctext(d,150,58,'Name',42,'#22344a',q);d.line([(40*q,92*q),(260*q,92*q)],fill='#8a96a0',width=3*q);ctext(d,150,130,'Date',42,'#22344a',q);d.line([(40*q,164*q),(260*q,164*q)],fill='#8a96a0',width=3*q)
     slab(s,(.20,.002,.12),(0,1,0),RY(-12)@A([0,0,-1.]),.12,.080,.0012,flat('#fbf8ef'),r=.004,facemat=picmat(art('tagn',300,200,f),.7));s.box((.20,.018,-.08),(.12,.036,.16),flat('#dfe6e9',.5),rot=-14,bevel=.006);heap(s,(.20,.034,-.08),.040,.014,'#7fb3cf',5,flat('#7fb3cf',.5))
+def photoframe(s,at,yaw,w=.135,h=.175,view='wildflower_field',lon=.30):
+    """a standing frame with a photo of a summer field in it"""
+    def ctx(d,q,I):
+        import cv2
+        g=fetch(view,lambda z:z.endswith('2k.hdr') or z.endswith('1k.hdr'));g=next((z for z in g if '2k' in z),g[0]);a_=cv2.imread(g,-1)[:,:,:3][:,:,::-1];H_,W_=a_.shape[:2];ch=int(H_*.34);cw=int(ch*w/h);y0=int(H_*.36);x0=int(W_*lon);c_=a_[y0:y0+ch,x0:x0+cw];c_=c_/np.percentile(c_,88);c_=(np.clip(c_/(1+c_*.35)*1.25,0,1)**(1/2.2)*255).astype(np.uint8);I.paste(Image.fromarray(c_).resize(I.size,Image.LANCZOS),(0,0))
+    from PIL import Image
+    R=RY(yaw);n=nrm(R@A([0,.20,.98]));u=nrm(A([0,1.,0])-n*n[1]);wd=scanned('dark_wood',.4,tint='#4a3222') if 'dark_wood' in IDX else flat('#3a271a',.35,coat=.4);c=A(at)+u*(h/2+.018)
+    slab(s,c-n*.006,n,u,w+.034,h+.034,.012,wd,r=.004,bevel=.003);slab(s,c+n*.0008,n,u,w,h,.0016,flat('#f4f0e6',.7),r=.001,facemat=picmat(art('ph_'+view,int(w*3600),int(h*3600),ctx),.30,coat=.6),inset=.010)
+    slab(s,c-n*.045-u*.02,nrm(n*.2+R@A([1.,0,0])),u,.075,h*.8,.004,wd,r=.002)
 @pic('candle@lg-loss')
-def _(s,L): nightdesk(s,(.05,.26,.50),(.0,.075,.0),44,amb=.05,moon=5);candle(s,(-.09,0,.0),.12);candle(s,(-.16,0,-.07),.08);s.model('standing_picture_frame_01',(.08,0,-.05),74,size=.20);v=flat('#7a8a5a',.5,sss=.2);[leaf(s,A([.02+.02*i,.004,.10]),RY(-20+22*i)@A([1.,.25,0]),.07,.022,v,.4,.03,i) for i in range(4)]
+def _(s,L): nightdesk(s,(.05,.26,.50),(.0,.075,.0),44,amb=.05,moon=5);candle(s,(-.09,0,.0),.12);candle(s,(-.16,0,-.07),.08);photoframe(s,(.085,0,-.05),-16);v=flat('#7a8a5a',.5,sss=.2);[leaf(s,A([.02+.02*i,.004,.10]),RY(-20+22*i)@A([1.,.25,0]),.07,.022,v,.4,.03,i) for i in range(4)]
 @pic('t72@lg-goat')
 def _(s,L):
-    s.cam((.05,1.36,.02),(.0,.95,-.60),46);living(s,5,back=-1.0,sofa=False,win=None,tab=False,plant=False,pic=False);s.model('electric_stove',(.10,0,-.66),0);c=A([-.02,.868,-.52]);pan(s,c,.115,.10,'#c4c9cc');lathe(s,[(0,.070),(.08,.070),(.1125,.072)],c,flat('#fbf8ee',.18,sss=.4,coat=.5),96);thermo(s,c+A([.085,.150,.045]),nrm(A([.0,.55,.85])),nrm(A([.75,.62,-.1])),'72.0',1.7);steam(s,c+A([0,.09,0]),.28,.09,.14);L.tag((52,20),'72°C, 15 seconds',11)
+    s.cam((.05,1.36,.02),(.0,.95,-.60),46);living(s,5,back=-1.0,sofa=False,win=None,tab=False,plant=False,pic=False);s.model('electric_stove',(.10,0,-.66),0);c=A([-.02,.868,-.52]);pan(s,c,.115,.10,'#c4c9cc');lathe(s,[(0,.076),(.1125,.076)],c,flat('#fbf8ee',.18,sss=.4,coat=.5),96);thermo(s,c+A([.085,.150,.045]),nrm(A([.0,.55,.85])),nrm(A([.75,.62,-.1])),'72.0',1.7);steam(s,c+A([0,.09,0]),.28,.09,.14);L.tag((52,20),'72°C, 15 seconds',11)
 @pic('licF@lg-fish')
 def _(s,L):
     desk(s,(.04,.28,.36),(.0,.01,.0),44,'#8fa3a0')

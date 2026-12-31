@@ -261,3 +261,19 @@ def tuckin(b):
     for sd in 'LR':
         la=R@A([1. if sd=='L' else -1.,0,0]);H=b.at('upperleg01.'+sd);b.leg(b.G,sd,H,H-ax*b.h*.30-la*b.h*.012+fr*b.h*.02,fr+la*.2,(nrm(-ax*.6+fr),nrm(-ax+fr*.2)));b.hand(sd,b.lm('chest')+la*b.h*.045+fr*b.h*.035-ax*b.h*.03,nrm(ax*.5-la*.8),-fr,la-ax*.6,'fist')
     return b.go()
+
+def feet(k=.35): return WG[:NB,[BI[b] for b in BN if b.startswith('foot') or b.startswith('toe')]].sum(1)>k
+def undersheet(p,floor,k=.022):
+    """what a blanket rests on: the body with its feet lying flat, so the cloth doesn't snag on the toes"""
+    P,F=puffed(p,k);P=P.copy();lg=WG[:NB,[BI[b] for b in BN if b.startswith('foot') or b.startswith('toe') or b.startswith('lowerleg')]].sum(1)>.5;top=np.percentile(P[lg&~feet()][:,1],96);P[:,1]=np.where(feet(.1),np.minimum(P[:,1],top-.01),P[:,1]);return P,F
+def ray(p,x,z):
+    P=p.P[:NB];F=GR['body'][0];C=P[F].mean(1);k=np.where((np.abs(C[:,0]-x)<.03)&(np.abs(C[:,2]-z)<.03))[0];b=None
+    for f in F[k]:
+        for tr in((0,1,2),(0,2,3)):
+            a_,b_,c_=P[f[tr[0]]],P[f[tr[1]]],P[f[tr[2]]];d=(b_[2]-c_[2])*(a_[0]-c_[0])+(c_[0]-b_[0])*(a_[2]-c_[2])
+            if abs(d)<1e-12: continue
+            u=((b_[2]-c_[2])*(x-c_[0])+(c_[0]-b_[0])*(z-c_[2]))/d;w=((c_[2]-a_[2])*(x-c_[0])+(a_[0]-c_[0])*(z-c_[2]))/d
+            if u>=-.001 and w>=-.001 and u+w<=1.001:
+                y=u*a_[1]+w*b_[1]+(1-u-w)*c_[1]
+                if b is None or y>b: b=y
+    return None if b is None else A([x,b,z])

@@ -34,8 +34,8 @@ def shoes_(s,at,yaw,who=None):
         if c>300: s.mesh(V,pr.F[f],shoemat('#8a8f96'),pr.uv,pr.T[f],sub=1)
 @pic('fan@heat','fan@__',sub=2)
 def _(s,L):
-    s.cam((.05,.95,1.10),(-.34,.36,-.05),42);living(s,4,sofax=-1.6,win=1.2);v=grown(s,'eve',face=('worry',('down',.6)),flush=.9).lie((-.95,0,.08),0,-6,hd=.075);pillow(s,(-.88,-.02,.08),(.40,.50),.11,'#c9b48a');q=v.head_at(A([0,8.15,1.15]));sp=q+A([0,.024,0]);ball(s,sp,.040,scanned('terry_cloth',.12,tint='#7fa6bf',vec='Object'),(1.15,.62,.85),20);h=grown(s,'joy',face=('down','worry'));kneelto(h,(-.52,0,-.44),-14,{'R':sp+A([0,.04,0]),'L':v.lm('chest')+A([.05,.36,-.05])},(-12,12,0));h.hand('R',sp+A([.004,.026,-.004]),A([-.5,-.2,.8]),-UPV,None,'hold',palmk=.8);t=v.lm('chest')+A([.10,.34,.0]);h.hand('L',t,A([-.75,-.3,.5]),A([-.4,-.2,-.9]),None,'grip');h.go();g=h.at('finger3-1.L')
-    d=nrm(A([-.88,-.15,.2]));up=nrm(A([.0,.95,.25]));slab(s,g+d*.15,nrm(np.cross(d,up)),up,.24,.17,.002,flat('#c9702f',.6),r=.03);v.dress();h.dress();bowl(s,(-.10,0,-.12) if 0 else (-1.18,0,-.32),.12,.075,'#e7e2d6','#9fc3cc')
+    s.cam((.05,.95,1.10),(-.34,.36,-.05),42);living(s,4,sofax=-1.6,win=1.2);v=grown(s,'eve',face=('worry',('down',.6)),flush=.9).lie((-.95,0,.08),0,-6,hd=.075);pillow(s,(-.88,-.02,.08),(.40,.50),.11,'#c9b48a');q=v.head_at(A([0,8.15,1.15]));sp=q+A([0,.024,0]);ball(s,sp,.040,scanned('terry_cloth',.12,tint='#7fa6bf',vec='Object'),(1.15,.62,.85),20);h=grown(s,'joy',face=('down','worry'));kneelto(h,(-.46,0,-.48),-10,{'R':sp+A([0,.04,0]),'L':v.lm('chest')+A([.05,.36,-.05])},(-6,-16,0));h.hand('R',sp+A([.004,.026,-.004]),A([-.5,-.2,.8]),-UPV,None,'hold',palmk=.8);t=v.lm('chest')+A([.33,.19,.06]);h.hand('L',t,A([-.35,.5,.75]),A([-.9,-.1,-.2]),None,'grip');h.go();g=h.at('finger3-1.L')
+    d=nrm(A([-.10,.93,.25]));n_=nrm(A([-.30,.0,.95]));n_=nrm(n_-d*(n_@d));tube(s,[g-d*.03,g+d*.05],.007,flat('#a9835a',.6));slab(s,g+d*.13,n_,d,.22,.17,.003,flat('#c9702f',.6),r=.05);v.dress();h.dress();bowl(s,(-.10,0,-.12) if 0 else (-1.18,0,-.32),.12,.075,'#e7e2d6','#9fc3cc')
 @pic('lookE@shock')
 def _(s,L):
     s.cam((.35,1.32,3.05),(-.05,.72,-.2),36);living(s,1,sofa=False,win=-1.5,tab=False,pic=False,plant=False);s.model('vintage_electric_kettle',(.30,0,.30),30,size=.24);tube(s,curve([(.40,.03,.28),(.62,.006,.45),(.95,.006,.20),(1.15,.006,-.6),(1.22,.25,-1.95)],70),.0042,flat('#23282c',.5),10);slab(s,(1.22,.30,-1.985),(0,0,1),(0,1,0),.146,.086,.012,flat('#f2f1ec',.3),r=.006);v=grown(s,'max',face='closed').lie((-.62,0,-.10),12,0);v.hand('L' if v.lm('shL')[2]>v.lm('shR')[2] else 'R',A([.20,.05,.27]),A([1,0,.05]),-UPV,None,'relax');v.go();h=grown(s,'mei',face=('worry','talk')).stand((-1.18,0,.30),75,lean=-2,head=(0,12,0));h.hand('R',h.lm('chest')+A([.34,.02,.14]),A([.1,1,.1]),A([1,.1,0]),None,'open');h.hand('L',h.lm('chest')+A([.34,.02,-.14]),A([.1,1,-.1]),A([1,.1,0]),None,'open');h.go();v.dress();h.dress();L.say((52,20),'Don’t touch!',h.lm('mouth')+A([.05,0,0]),12)
@@ -66,17 +66,6 @@ def _(s,L):
     s.cam((-.02,.36,.44),(-.12,.055,.0),50);bench(s);v,el,wr=fore(s,'ann',-.29,.045,palm=(0,-1,0),gm='tee');c=armtop(v,el,wr,.0);patch(s,v,c,.032,'#c2453c',strength=.7,rough=.45,coat=.25,soft=.45);T=cKDTree(v.P[:NB]);N=vn(v.P[:NB],GR['body'][0]);Q=[]
     for t in np.linspace(-.75,2*np.pi-1.0,90): r=.041*(1+.06*math.sin(3*t+1)+.04*math.sin(5*t));x,z=c[0]+math.cos(t)*r*1.12,c[2]+math.sin(t)*r*.72;Q.append(ray(v,x,z))
     Q=[q for q in Q if q is not None];tube(s,[q+A([0,.0004,0]) for q in Q],.0009,flat('#1d3f8f',.6),6);d=nrm(A([-.50,-.80,.42]));biro(s,Q[0]+A([0,.001,0]),d);a=across(s,'mei',.25,-.42,.40,18);touch(a,'R',Q[0]-d*.045,nrm(A([-.62,-.45,.62])),nrm(A([-.6,-.7,-.2])),'pinch');v.dress(floor=None);a.dress(floor=None);L.tag((150,122),'6 pm',13)
-def ray(p,x,z):
-    P=p.P[:NB];F=GR['body'][0];C=P[F].mean(1);k=np.where((np.abs(C[:,0]-x)<.03)&(np.abs(C[:,2]-z)<.03))[0];b=None
-    for f in F[k]:
-        for tr in((0,1,2),(0,2,3)):
-            a_,b_,c_=P[f[tr[0]]],P[f[tr[1]]],P[f[tr[2]]];d=(b_[2]-c_[2])*(a_[0]-c_[0])+(c_[0]-b_[0])*(a_[2]-c_[2])
-            if abs(d)<1e-12: continue
-            u=((b_[2]-c_[2])*(x-c_[0])+(c_[0]-b_[0])*(z-c_[2]))/d;w=((c_[2]-a_[2])*(x-c_[0])+(a_[0]-c_[0])*(z-c_[2]))/d
-            if u>=-.001 and w>=-.001 and u+w<=1.001:
-                y=u*a_[1]+w*b_[1]+(1-u-w)*c_[1]
-                if b is None or y>b: b=y
-    return None if b is None else A([x,b,z])
 @pic('raise@off-infect','raise@off-bone')
 def _(s,L):
     s.cam((.42,1.08,1.25),(.10,.84,-.45),42);living(s,2,win=1.5,sofa=False,tab=False,plant=False,pic=False);s.model('sofa_02',(0,0,-.85),0);v=grown(s,'ann',face=('down',)).sit((-.12,.42,-.62),12,lean=-6,head=(-14,10,0));pillow(s,(.24,.42,-.52),(.46,.40),.20,'#c9b48a',10);pillow(s,(.25,.60,-.50),(.42,.36),.14,'#546b78',4);t=A([.30,.765,-.40]);v.hand('L',t,A([.55,.02,.8]),A([0,-1,0]),A([.8,-.5,-.2]),'relax');v.go();w=v.at('wrist.L');wrapband(s,v,v.at('lowerarm01.L')*.45+w*.55,w*1.0,part='.L') if 0 else None;v.dress(floor=None);ball(s,v.at('wrist.L')*.55+v.at('lowerarm01.L')*.45+A([0,.040,0]),.062,scanned('terry_cloth',.12,tint='#7fa6bf',vec='Object'),(1.05,.45,1.25),20);L.tag((56,20),'Up to 20 minutes',10.5)
@@ -87,7 +76,7 @@ def _(s,L):
     h.go();v.dress();h.dress();L.tag((150,20),'Keep still',12)
 @pic('splint@off-bone',sub=2)
 def _(s,L):
-    s.cam((.0,.42,.60),(-.07,.06,.0),46);bench(s);v,el,wr=fore(s,'tom',-.33,.075,palm=(0,-1,0));m=scanned('WoodFloor040',.35);s.box((-.05,.012,.0),(.46,.012,.075),m,bevel=.003);roll(s,(-.24,.030,.0),(.14,.030,.0),.022,scanned('terry_cloth',.15,tint='#d9c39a',box=True));c=armtop(v,el,wr,0)
+    s.cam((.0,.42,.60),(-.07,.06,.0),46);bench(s);v,el,wr=fore(s,'tom',-.33,.075,palm=(0,-1,0));m=scanned('WoodFloor040',.35);c=armtop(v,el,wr,0);d_=nrm((v.at('wrist.R')-v.at('lowerarm01.R'))*[1,1,0]);n_=nrm(A([-d_[1],d_[0],0]));o_=(v.at('wrist.R')+v.at('lowerarm01.R'))/2*[1,1,0]+d_*.035-n_*.040;roll(s,o_-d_*.17,o_+d_*.17,.020,scanned('terry_cloth',.15,tint='#d9c39a',box=True));slab(s,o_-n_*.024,n_,A([0,0,1.]),.44,.080,.011,m,r=.006)
     for x in(-.030,.105): p=A([c[0]+x,.045,.0]);wrapsling(s,v,p,.016,'#7f97ab')
     a=across(s,'dee',.06,-.42,.42,20);touch(a,'R',A([c[0]-.030,c[1]+.030,-.01]),nrm(A([.3,-.45,.85])),nrm(A([.3,-1,0])),move=False);touch(a,'L',A([c[0]+.115,c[1]+.016,-.012]),nrm(A([-.3,-.45,.85])),nrm(A([-.3,-1,0])));v.dress(floor=None);a.dress(floor=None);L.tag((150,124),'Tie each side',12)
 def wrapsling(s,v,p,w,c):
@@ -112,7 +101,7 @@ def spoonat(s,p,d,L=.135,up=(0,1,0)):
     i=np.arange(32);s.mesh(V,np.concatenate([np.stack([a*32+i,a*32+(i+1)%32,(a+1)*32+(i+1)%32,(a+1)*32+i],1) for a in range(6)]),m,solid=.0011);tube(s,[T(x,.0+.012*math.sin(max(0,x/L-.2)*1.6),0) for x in np.linspace(.022,L,20)],np.linspace(.0022,.0036,20),m,10);s.mesh([T(.006,-.0012,0)]+[T(.0145*math.cos(a)+.006,-.0012,.0098*math.sin(a)) for a in w],np.stack([0*i,1+i,1+(i+1)%32,1+(i+1)%32],1),flat('#e6f2f5',.03,trans=.9))
 @pic('warmc@off-cold','blanket@__')
 def _(s,L):
-    s.cam((.10,1.08,1.35),(.02,.82,-.50),42);sofa1(s,None,1);v=grown(s,'eve',face=('worry',),blue=.15).sit((.0,.42,-.62),6,lean=2,head=(0,6,0));v.hand('L',v.lm('chest')+A([-.03,-.06,.07]),A([-1,.2,0]),A([0,0,-1]),None,'grip');v.hand('R',v.lm('chest')+A([.03,-.08,.06]),A([1,.2,0]),A([0,0,-1]),None,'grip');v.go();beanie(s,v,'#a8583f');v.dress(floor=None);wrapped(s,v,'#7f97ab',(1.35,1.35))
+    s.cam((.10,1.08,1.35),(.02,.82,-.50),42);sofa1(s,None,1);v=grown(s,'eve',face=('worry',),blue=.15).sit((.0,.42,-.62),6,lean=2,head=(0,6,0));v.hand('L',v.lm('chest')+A([-.03,-.06,.07]),A([-1,.2,0]),A([0,0,-1]),None,'grip');v.hand('R',v.lm('chest')+A([.03,-.08,.06]),A([1,.2,0]),A([0,0,-1]),None,'grip');v.go();beanie(s,v,'#a8583f');v.dress(floor=None);wrapped(s,v,'#7f97ab',(1.30,1.30),slit=False,neck=1.12,stiff=1.1,frames=46)
 @pic('skin@off-cold','roost@__',sub=1)
 def _(s,L):
     s.cam((.20,1.32,1.0),(.0,.90,-.48),42);sofa1(s,None,1);v=grown(s,'eve',face=('down','smile')).sit((.0,.42,-.58),6,lean=-18,head=(4,26,0));newborn_on(s,v,'#f0c5a0','#7f97ab','#c98f63');return
@@ -152,20 +141,22 @@ def _(s,L):
     z=-d;R=np.stack([np.cross(UPV,z),UPV,z],1);e=b+d*.186-UPV*.012;T=inhaler(s,e,0,'#2f77c9',1.05,False,R=R);g=T((0,.045,-.012));p.hand('L',g+d*.02+A([0,.0,0]),nrm(-d*.35+UPV*.75+np.cross(UPV,d)*-.2),nrm(-d*.9),A([.4,-1,.2]),'grip',palmk=.85);p.hand('R',b+d*.095-UPV*.024,nrm(d*.55+UPV*.5),nrm(UPV*.8-d*.2),A([-.3,-1,0]),'hold',palmk=.9);p.go();p.dress();L.tag((60,20),'10 puffs at most',11);L.tag((146,124),'30 to 60 sec apart',10)
 # ---- eyes
 def sidehead(s,who='ann',yaw=0,at=(-.30,0,0),tilt=0,**k): return grown(s,who,**k)
+def pour(s,t,d,r,e):
+    """clear water running from the lowest point of a cup's rim down to the eye"""
+    lip=A(t)+nrm(-UPV+d*(d@UPV))*r;o=nrm((A(e)-lip)*[1,0,1]);P=curve([lip+d*.012,lip-d*.004,lip-d*.012-UPV*.008,(lip+e)/2+[0,.004,0]-o*.004,A(e)+[0,.016,0],A(e)+[0,.001,0]],40);k=np.linspace(0,1,40);tube(s,P,(.0060-.0028*k)*(1+.09*np.sin(k*24)),filmmat(.20),18);tube(s,P,(.0060-.0028*k)*.45,filmmat(.30),12)
 @pic('eyew@eye','grit@eye',sub=2)
 def _(s,L):
-    s.cam((-.16,.60,.60),(-.40,.27,.0),44);living(s,1,sofax=-1.7,win=1.2);v=grown(s,'eve',face=(('worry',.6),)).lie((-.52,0,.05),0,-4,turn=0,hd=.07);pillow(s,(-.50,-.02,.05),(.46,.62),.10,'#8fb0c4',mat=blankmat('#8fb0c4'));v.root=v.root+A([0,.055,0]);v.go();e=max((eyeat(v,1),eyeat(v,-1)),key=lambda a:a[2]);t=e+A([.012,.115,-.02]);cupt(s,t,nrm(A([.70,.55,-.18])),.04,.095,flat('#dfe9ec',.15,trans=.7));P=curve([t+A([-.018,-.006,.004]),t+A([-.030,-.030,.006]),e+A([-.004,.020,.002]),e+A([0,.002,0])],30);tube(s,P,np.linspace(.0055,.0036,30),flat('#eaf6fb',.02,trans=1.,ior=1.33),16);splash(s,e,R=.012,n=22);tube(s,curve([e+A([0,.003,.004]),e+A([-.012,-.006,.022]),e+A([-.022,-.030,.034]),e+A([-.026,-.06,.030])],24),np.linspace(.004,.003,24),flat('#eaf6fb',.02,trans=1.,ior=1.33),12)
+    s.cam((-.16,.60,.60),(-.40,.27,.0),44);living(s,1,sofax=-1.7,win=1.2);v=grown(s,'eve',face=(('worry',.6),)).lie((-.52,0,.05),0,-4,turn=0,hd=.07);pillow(s,(-.50,-.02,.05),(.46,.62),.10,'#8fb0c4',mat=blankmat('#8fb0c4'));v.root=v.root+A([0,.055,0]);v.go();e=max((eyeat(v,1),eyeat(v,-1)),key=lambda a:a[2]);t=e+A([.012,.115,-.02]);cupt(s,t,nrm(A([.70,.55,-.18])),.04,.095,flat('#dfe9ec',.15,trans=.7));pour(s,t,nrm(A([.70,.55,-.18])),.036,e);splash(s,e,R=.012,n=26)
     h=grown(s,'joy',face=('down','focus')).kneel((-.10,0,-.52),-22,lean=24,up=.72,head=(0,16,0));c=t+nrm(A([.70,.55,-.18]))*.05;touch(h,'L' if 0 else 'R',c+A([.0,.0,-.045]),nrm(A([-.45,-.1,.85])),nrm(A([-.75,-.3,-.3])),'grip');h.go();v.dress(floor=None);h.dress();L.tag((152,20),'20 minutes',12)
 def cupt(s,at,axis,r,h,m): lathe_to(s,[(0,h),(r*.80,h),(r*.82,h-.003),(r,.0),(r-.0016,.0),(r*.80,h-.006),(0,h-.006)],at,axis,m)
 @pic('eyeside@eye',sub=2)
 def _(s,L):
-    s.cam((-.14,.52,.66),(-.40,.22,.0),46);living(s,1,sofax=-1.7,win=1.2);v=grown(s,'eve',face=(('worry',.6),)).lie((-.52,0,.05),0,0,turn=-58,hd=.07);pillow(s,(-.50,-.02,.08),(.46,.62),.10,'#8fb0c4',mat=blankmat('#8fb0c4'));v.root=v.root+A([0,.055,0]);v.go();e=min((eyeat(v,1),eyeat(v,-1)),key=lambda a:a[1]);t=e+A([.03,.13,.04]);d=nrm(A([.55,.70,.05]));cupt(s,t,d,.04,.095,flat('#dfe9ec',.15,trans=.7));tube(s,curve([t+A([-.018,-.006,.004]),t+A([-.026,-.035,.002]),e+A([.004,.030,.006]),e+A([.001,.004,.004])],30),np.linspace(.0055,.0036,30),flat('#eaf6fb',.02,trans=1.,ior=1.33),16);splash(s,e,R=.012,n=22)
-    h=grown(s,'joy',face=('down','focus')).kneel((-.02,0,-.55),-22,lean=24,up=.72,head=(0,16,0));c=t+d*.05;touch(h,'R',c+A([.0,.0,-.045]),nrm(A([-.45,-.1,.85])),nrm(A([-.75,-.3,-.3])),'grip');h.go();v.dress(floor=None);h.dress();L.tag((150,20),'Hurt side down',12)
+    s.cam((-.14,.52,.66),(-.40,.22,.0),46);living(s,1,sofax=-1.7,win=1.2);v=grown(s,'eve',face=(('worry',.6),)).lie((-.52,0,.05),0,0,turn=-58,hd=.07);pillow(s,(-.50,-.02,.08),(.46,.62),.10,'#8fb0c4',mat=blankmat('#8fb0c4'));v.root=v.root+A([0,.055,0]);v.go();e=min((eyeat(v,1),eyeat(v,-1)),key=lambda a:a[1]);t=e+A([-.034,.120,-.012]);d=nrm(A([-.58,.70,-.30]));cupt(s,t,d,.04,.095,flat('#dfe9ec',.15,trans=.7));pour(s,t,d,.036,e);splash(s,e,R=.012,n=22)
+    h=grown(s,'joy',face=('down','focus')).kneel((-.56,0,-.60),6,lean=28,up=.72,head=(-6,12,0));c=t+d*.055;touch(h,'R',c+A([-.020,.012,-.030]),nrm(A([.45,-.05,.88])),nrm(A([.80,-.25,-.40])),'grip');h.go();v.dress(floor=None);h.dress();L.tag((150,20),'Hurt side down',12)
 @pic('eyecup@eye',sub=1)
 def _(s,L):
     s.cam((-.10,1.52,.30),(.02,1.48,-.36),52);living(s,1,win=.95,sofa=False,tab=False,plant=False,pic=False);p=grown(s,'eve',face=(('worry',.5),('down',.7))).stand((0,0,-.40),-8);n=nrm(p.R[BI['head']]@A([.28,.05,1.]));q=eyeat(p,1)-n*.004+p.R[BI['head']]@A([.004,0,0]);cupt(s,q+n*.0,n,.040,.062,flat('#f3efe4',.75));tp=flat('#f7f5ee',.7)
-    for a in(40,-35): X,U,N=frame(n);d=X*math.cos(math.radians(a))+U*math.sin(math.radians(a));tube(s,[],.001,tp) if 0 else None
-    for a in(35,145): X,U,N=frame(n);d=X*math.cos(math.radians(a))+U*math.sin(math.radians(a));strip(s,p,q,n,d,.016,tp,.062)
+    p.hand('L',q+n*.030+A([.052,-.016,.0]),nrm(A([-.35,.80,-.10])),nrm(A([-.85,-.15,-.35])),A([.8,-.9,.1]),'hold',((22,26,30,34),4,(22,6,10)),.95);p.go()
     p.dress();L.tag((52,122),'Don’t press',12)
 def strip(s,p,q,n,d,w,m,h):
     """a strip of tape over the cup and down on to the skin"""

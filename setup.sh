@@ -4,7 +4,7 @@ set -euo pipefail
 H=/home/claude; sudo mkdir -p $H; sudo chown "$USER" $H; mkdir -p $H/render5 $H/ext/ph $H/ext/fx $H/ext/mhd /tmp/ar
 sudo apt-get update -qq; sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxfixes3 libxxf86vm1 libxext6 libgomp1 >/dev/null
 pip install -q --index-url https://download.pytorch.org/whl/cpu torch
-pip install -q bpy==5.3.1 numpy==2.5.3 scipy==1.18.1 pillow opencv-python-headless==5.0.0.93
+pip install -q bpy==5.3.1 numpy==2.5.3 scipy==1.18.1 pillow opencv-python-headless==5.0.0.93 scikit-image==0.26.0
 pip install -q --no-deps gfpgan==1.3.8 || { pip download -q --no-deps --no-binary :all: gfpgan==1.3.8 -d /tmp/gf; }
 cp studio/*.py studio/*.json $H/render5/; cp studio/facefx.py $H/ext/fx/; cp studio/idx.json $H/ext/ph/; cp fonts/*.ttf /tmp/ar/
 # the MakeHuman body (CC0)

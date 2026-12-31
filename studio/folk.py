@@ -247,6 +247,8 @@ class Folk(Person):
             for c,f in pieces('shoes02'): S.mesh(V,pr.F[f],shoemat(L.get('shoe','#e9e7e2')) if c>300 else fabric(L.get('sock','#2f353c'),'terry'),pr.uv,pr.T[f],sub=1)
             hd|=pr.dele[:NB]
         if hide is not None: hd|=hide
+        if L.get('hijab'):
+            for q_ in(1,-1): hd|=np.linalg.norm((V0[:NB]-np.array([q_*.98,7.15,.12]))*np.array([1.,.75,1.]),axis=1)<.40
         for o in cl: bpy.data.objects.remove(o)
         f=~hd[F].all(1);hr=L.get('hair') if not L.get('hijab') else None
         if headless: f&=~((WG[:NB,[BI[b] for b in ('head','neck03','neck02','jaw')]].sum(1)>.5)[F].any(1))
@@ -266,8 +268,15 @@ class Folk(Person):
         elif L.get('hair'): hair(S,s,L['hair'],L.get('hc','#33241a'),s.rs,dens)
         if L.get('beard'): beard(S,s,L.get('hc','#33241a'),s.rs,L['beard'],dens)
         if L.get('glasses'): s.glasses()
+    def cutear(s,test,off,mat,it=18,thick=.003,sub=1):
+        """like cut, but the cloth runs straight over the ears instead of shrink-wrapping them"""
+        F,T=GR['body'];V=s.V[:NB].copy();C=V0[F].mean(1);f=test(C);v0=V0[:NB];ear=np.zeros(NB,bool)
+        for q in(1,-1): ear|=np.linalg.norm((v0-np.array([q*.92,7.15,.15]))*np.array([1.,.75,.9]),axis=1)<.62
+        e=np.repeat(ear[:,None],3,1);N=vn(V,F);W=V.copy()
+        for _ in range(60): W=np.where(e,smooth(W,F[f],4,.5),W)
+        N2=vn(W,F);U=smooth(W+N2*off,F[f],it,.5);dd=((U-W)*N2).sum(1);U=U+N2*np.maximum(0,off*.62-dd)[:,None];s.earhide=ear;S=s.S;return S.mesh(sum_lbs(U,WG[:NB],s.R,s.J,s.H),F[f],mat,UV0,T[f],sub=sub,solid=thick)
     def cut(s,test,off,mat,it=8,thick=.003,sub=1): F,T=GR['body'];V=s.V[:NB];C=V0[F].mean(1);f=test(C);N=vn(V,F);U=smooth(V+N*off,F[f],it,.5);dd=((U-V)*N).sum(1);U=U+N*np.maximum(0,off*.62-dd)[:,None];S=s.S;return S.mesh(sum_lbs(U,WG[:NB],s.R,s.J,s.H),F[f],mat,UV0,T[f],sub=sub,solid=thick)
-    def scarf(s,c): m=fabric(c,'poplin',uvtile=9);s.cut(lambda C:(C[:,1]>5.55)&(np.abs(C[:,0])<1.7)&(np.linalg.norm(C-np.array([0,6.9,.45]),axis=1)<2.0)&~((C[:,2]>.75)&(C[:,1]<7.86)&(C[:,1]>6.33)&(np.abs(C[:,0])<.66)),.016*1.0,m,18,.003)
+    def scarf(s,c): m=fabric(c,'poplin',uvtile=9);s.cutear(lambda C:(C[:,1]>5.55)&(np.abs(C[:,0])<1.7)&(np.linalg.norm(C-np.array([0,6.9,.45]),axis=1)<2.0)&~((C[:,2]>.75)&(C[:,1]<7.66)&(C[:,1]>6.33)&(np.abs(C[:,0])<.66)),.016*1.0,m,18,.003)
     def glasses(s):
         m=flat('#17191b',.25,coat=.5);e={q:s.head_at(V0[CUBE['joint-l-eye' if q>0 else 'joint-r-eye']].mean(0)) for q in(1,-1)};R=s.R[BI['head']];k=np.linalg.norm(e[1]-e[-1])/.064;X=nrm(e[1]-e[-1]);Y=nrm(R@np.array([0,1.,0])-X*(R@np.array([0,1.,0])@X));Z=np.cross(X,Y);at=lambda q,x,y,z:e[q]+(X*x+Y*y+Z*z)*k;T=np.linspace(0,2*np.pi,49);g=flat('#eef6f8',.02,alpha=.10,coat=1.)
         for q in(1,-1):

@@ -38,7 +38,7 @@ def _(s,L):
     desk(s,(.05,.34,.42),(.0,.04,.0),44,'#a9957c');opencrate(s,(-.02,0,-.02),.38,.26,.055,6);[sprouted(s,(-.02+(i-1.5)*.088,.012,-.02+(j-1)*.075),.95,i*7+j) for i in range(4) for j in range(3)];slab(s,(.235,.003,.10),(0,1,0),RY(-14)@A([0,0,-1.]),.10,.07,.002,flat('#f6efdc'),r=.003,facemat=picmat(art('cert',300,210,lambda d,q,I:(d.rectangle([0,0,I.width,I.height],fill='#f6efdc'),d.rectangle([0,0,I.width,54*q],fill='#187253'),ctext(d,150,28,'Certified',34,'#fff',q),ctext(d,150,105,'Seed',46,'#22344a',q),ctext(d,150,160,'potatoes',40,'#22344a',q))),.6))
 def plot(s,cam,to,ridges=3,lens=42,size=(2.4,1.7),h=.05,c=(0,.03,-.30)): garden(s,cam,to,lens);turf(s,-3,3,-3.2,1.4,90000,G,.05,avoid=lambda x,z:(np.abs(x-c[0])<size[0]/2+.02)&(np.abs(z-c[2])<size[1]/2+.02));soil(s,c,size[0],size[1],soilm(),2,ridges,h)
 @pic('trench@sk-grow')
-def _(s,L): plot(s,(.35,.85,1.10),(.0,.05,.02),2,h=.085);[sprouted(s,(-.80+i*.29,.045,.125),1.45,i+3) for i in range(6)];s.model('rusted_spade_01',(.72,.10,-.35),10,size=.9,tilt=-14);L.tag((56,20),'15 cm deep',11.5);L.arrow(A([.21,.30,.125]),A([.21,.10,.125]))
+def _(s,L): plot(s,(.35,.85,1.10),(.0,.05,.02),2,h=.085);[sprouted(s,(-.80+i*.29,.016,.125),1.45,i+3) for i in range(6)];s.model('rusted_spade_01',(.72,.10,-.35),10,size=.9,tilt=-14);L.tag((56,20),'15 cm deep',11.5);L.arrow(A([.21,.30,.125]),A([.21,.10,.125]))
 def potplant(s,at,k=1.,seed=0,c='#4f7a34',ill=0):
     rs=np.random.RandomState(seed);m=LMAT(s,c,'#9fbf7a');m2=LMAT(s,'#6a5a2a','#8a7a4a') if ill else None;st=flat('#6f8f4a',.6);a=A(at,float)
     for q in range(6):
