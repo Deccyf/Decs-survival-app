@@ -50,9 +50,15 @@ def herbs(s,at,R,y,n=26,seed=0,c='#3f6b2a',L=.007,dome=0):
 def dish_(s,c='#e9e4d8',R=.105,h=.062,win=.6,cam=(.05,.285,.40),wall='#8d9a92',top='WoodFloor040',bg=True,napkin='#5f7f86'):
     desk(s,cam,(.0,.045,.0),46,wall,top,win=win,dof=(0,.05,.03),fstop=5.6)
     lathe(s,[(0,0),(R*.42,0),(R*.45,.005),(R*.62,.010),(R*.90,h*.62),(R*1.0,h),(R*1.0-.0015,h+.0012),(R*1.0-.005,h),(R*.87,h*.62),(R*.58,.016),(0,.012)],(0,0,0),flat(c,.16,coat=.7),110)
-    cloth(s,(.02,.004,.05),(.34,.30),scanned('rough_linen',.14,tint=napkin),0,[],yaw=14,drop=.012,wrinkle=.035,frames=10) if napkin else None
+    napk(s,(.02,0,.045),(.34,.30),14,napkin) if napkin else None
     spoon(s,(.165,.006,.05),-8,.175)
     if bg: tin(s,(-.20,0,-.20),c='#b5452f',txt='Tomatoes',yaw=20,sub='');tumbler(s,(.18,0,-.17),.6)
+def napk(s,at,size,yaw,c,seed=1):
+    """a linen napkin folded once, lying on the table with soft creases"""
+    R=RY(yaw);w,d=size;nx,nz=90,80;m=scanned('rough_linen',.14,tint=c)
+    for k,(sx,sz,dy) in enumerate(((1.,1.,0.),(.985,.975,.0042))):
+        rs=np.random.RandomState(seed+k);u=np.linspace(-.5,.5,nx);v=np.linspace(-.5,.5,nz);X,Z=np.meshgrid(u,v);H=ndi.gaussian_filter(rs.normal(size=X.shape),(13,17));H/=np.abs(H).max();cr=.0016*np.exp(-(X*w/.006)**2)+.0012*np.exp(-((Z-.02)*d/.006)**2);e=np.minimum(.5-np.abs(X),.5-np.abs(Z));Y=.0028+dy+.0050*np.clip(H,-.15,1)*np.clip(e*7,.25,1)+cr;ex=.010*np.interp(Z.ravel(),v,ndi.gaussian_filter(rs.normal(size=nz),9)*3).reshape(X.shape)*np.abs(X)*2;ez=.010*np.interp(X.ravel(),u,ndi.gaussian_filter(rs.normal(size=nx),9)*3).reshape(X.shape)*np.abs(Z)*2
+        P=np.stack([(X*w*sx+ex).ravel(),Y.ravel(),(Z*d*sz+ez).ravel()],1)@R.T+A(at);i=np.arange(nx*nz).reshape(nz,nx);F=np.stack([i[1:,:-1].ravel(),i[1:,1:].ravel(),i[:-1,1:].ravel(),i[:-1,:-1].ravel()],1);s.mesh(P,F,m,np.stack([X.ravel()*w,Z.ravel()*d],1),F,solid=.0022,sub=1)
 def serve(s,y=.0): steam(s,(0,.065,0),.20,.05,.13)
 @pic('z-dish-0@z',sub=1)
 def _(s,L):
@@ -86,7 +92,7 @@ def _(s,L):
         for r in rr[1:]: V+=[c+A([math.cos(q)*R*r*e,hh(math.cos(q)*r,math.sin(q)*r)-.0035*r**6*(k>0),math.sin(q)*R*r*e]) for q,e in zip(a,ed)]
         i=np.arange(n);F=np.concatenate([np.stack([0*i,1+(i+1)%n,1+i,1+i],1)]+[np.stack([1+j*n+i,1+j*n+(i+1)%n,1+(j+1)*n+(i+1)%n,1+(j+1)*n+i],1) for j in range(len(rr)-2)])
         m=Mat('fb');nz=m.noise(34,5,.62,m.co('Object',(1,1,1)));n2=m.noise(120,3,.5,m.co('Object'));base=m.mix(tuple(lin(hx('#ecd5a2'))),tuple(lin(hx('#cf9d57'))),m.rng(nz,.38,.60,0.,1.),'MIX');m.L(m.mix(base,tuple(lin(hx('#5a2f12'))),m.rng(nz,.55,.66,0.,.92),'MIX'),m.I['Base Color']);m.I['Roughness'].default_value=.72;m.I['Subsurface Weight'].default_value=.15;m.L(m.bump(n2,.5,.0012),m.I['Normal']);s.mesh(V,F,m.m,solid=.0032,sub=1);y+=.0066
-    cloth(s,(.17,.004,.09),(.22,.24),scanned('rough_linen',.14,tint='#5f7f86'),0,[],yaw=-12,drop=.012,wrinkle=.035,frames=10);bowl(s,(-.19,0,-.15),.062,.045,'#4f6f7a');drop(s,(-.19,.028,-.15),.050,[(sph(9,6,(.004,.002,.003)),120,.004,food('#d9c79a'),.002,0)],2);steam(s,(-.01,.07,0),.18,.06,.10)
+    napk(s,(.235,0,.135),(.20,.20),-14,'#5f7f86',3);bowl(s,(-.19,0,-.15),.062,.045,'#4f6f7a');drop(s,(-.19,.028,-.15),.050,[(sph(9,6,(.004,.002,.003)),120,.004,food('#d9c79a'),.002,0)],2);steam(s,(-.01,.07,0),.18,.06,.10)
 @pic('z-dish-6@z')
 def _(s,L):
     dish_(s,'#4f6f7a',napkin='#d9cdb4');m=food('#cf6420','#b9501a',18,.20,.7,.45,.0014,70);broth(s,(0,0,0),.096,.050,m,.0012,6,0,fr=1.0);a=np.linspace(0,4.6*np.pi,120);r=np.linspace(.012,.062,120);tube(s,[A([math.cos(t)*q,.0508,math.sin(t)*q]) for t,q in zip(a,r)],.0021*(1-.5*np.abs(np.linspace(-1,1,120))),flat('#f3e6d0',.25,coat=.5,sss=.4),10);herbs(s,(0,0,0),.055,.0520,20,5,L=.009);bread(s,(-.20,.0,-.06),30,.17);serve(s)
