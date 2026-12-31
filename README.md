@@ -42,10 +42,10 @@ A self-sufficiency and first aid app for a group of households, based on UK guid
 | `ready.js` | "Get ready" jobs, the job rota's jobs, search words and more lessons |
 | `homes.js` | Hospitals, flood areas and routes for each home, and the map areas people can save |
 | `films.js`, `films2.js`, `films3.js` | Animations |
-| `art/` | The 3D pictures: big ones, small ones for lists in `art/s/`, and the house in `art/house/` |
+| `art/` | The pictures: big ones, small ones for lists in `art/s/`, and the house and garden in `art/house/` |
 | `pics3.js` | Which 3D picture goes with which step, and the labels drawn on top of each one |
 | `kit.js`, `props.js` | The drawing kit: people who can be posed, everyday objects, places and light |
-| `scene1.js` to `scene4.js` | The drawn version of every step picture. The 3D pictures were made from these |
+| `scene1.js` to `scene4.js` | The simple drawing for every step, used by battery saver |
 | `art.js`, `house.js`, `tools.js` | Show a 3D picture, or the drawing if battery saver is on or the picture is missing |
 | `game.js` | The game: rules, questions and screens |
 | `trail.js` | The road in the game: route, packing list, random events and scenery |
@@ -68,9 +68,15 @@ The four card PDFs are made separately, so they don't update when the lessons, p
 
 ## The pictures
 
-The step pictures, the meals and the house on Home are 3D pictures, made in [Blender](https://www.blender.org/) from the drawings in `scene1.js` to `scene4.js`. The app saves them in the background the first time it's opened, about 21 MB, so they work with no signal. Settings shows how far it's got. Battery saver uses the drawings instead.
+The step pictures, the meals and the house on Home are 3D pictures, made for this app in [Blender](https://www.blender.org/). Berries, mushrooms and a few others are real photos. The app saves them all in the background the first time it's opened, about 33 MB, so they work with no signal. Settings shows how far it's got. Battery saver uses the simple drawings in `scene1.js` to `scene4.js` instead.
 
-Changing a drawing doesn't change its 3D picture. To go back to the drawing for one step, take its line out of `i` in `pics3.js`.
+Changing a drawing doesn't change its picture. To go back to the drawing for one step, take its line out of `i` in `pics3.js`.
+
+None of the people are real, and nobody medical has checked how they're posed. What the pictures were made with:
+
+- People: [MakeHuman](https://static.makehumancommunity.org/) (CC0)
+- Rooms, objects, textures and light: [Poly Haven](https://polyhaven.com/) and [ambientCG](https://ambientcg.com/) (CC0)
+- Sharper faces: [GFPGAN](https://github.com/TencentARC/GFPGAN) (Apache 2.0)
 
 ## Map data
 
