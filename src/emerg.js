@@ -150,7 +150,7 @@ const at=[4.6,4,2,1,2,2,2,5,3.5,4,2];
 // Each one as an HD picture: some share a lesson's picture, and four have their own
 const PIC3={drive:['go','gas'],five:['bbaby5','baby-choke'],warm:['warmr','off-birth'],rain:['upst','sk-flood'],rash:['glass','ill'],lay:['layup','bleed'],out:['out','gas'],fetch:['e-fetch','em'],count:['e-count','em'],flash:['e-flash','em'],tub:['e-tub','em']};
 for(const n of ['fetch','count','flash','tub'])FA.alt['e-'+n]=()=>{const k=FA.alonePic.indexOf(n);FA.k.cast('_em');return FA.wrap(FA.film._em[k].f(at[k]),()=>FA.filmBg('_em',k))};
-FA.aloneArt=(id,i)=>{const h=PIC3[FA.alone[id]?.o?.[i]?.[2]];if(FA.a3&&!document.documentElement.hasAttribute('data-bs')){if(h&&(FA.a3.i[h.join('@')]||FA.a3.k[h[0]]))return FA.draw(...h);if(!h)return''}FA.k.cast(id);const n=FA.alonePic.indexOf(FA.alone[id]?.o?.[i]?.[2]),q=FA.film[id]?.[i],[b,id2,i2]=n>=0?[FA.film._em[n].f(at[n]),'_em',n]:/^(phone|text)$/.test(FA.art[id][i])&&q?[q.f(q.d*.6),id,i]:[''];return b&&FA.wrap(b,()=>FA.filmBg(id2,i2))}}
+FA.alonePics=i=>PIC3[FA.alonePic[i]];FA.aloneArt=(id,i)=>{const h=PIC3[FA.alone[id]?.o?.[i]?.[2]];if(FA.a3&&!document.documentElement.hasAttribute('data-bs')){if(h&&(FA.a3.i[h.join('@')]||FA.a3.k[h[0]]))return FA.draw(...h);if(!h)return''}FA.k.cast(id);const n=FA.alonePic.indexOf(FA.alone[id]?.o?.[i]?.[2]),q=FA.film[id]?.[i],[b,id2,i2]=n>=0?[FA.film._em[n].f(at[n]),'_em',n]:/^(phone|text)$/.test(FA.art[id][i])&&q?[q.f(q.d*.6),id,i]:[''];return b&&FA.wrap(b,()=>FA.filmBg(id2,i2))}}
 
 // ---- National Grid reference, from a phone's GPS position ----
 FA.gridRef=(la,lo)=>{const D=Math.PI/180,{sin,cos,tan,sqrt,atan2}=Math;let a=6378137,b=6356752.3142,e=1-b*b/(a*a),p=la*D,q=lo*D,v=a/sqrt(1-e*sin(p)**2);

@@ -41,7 +41,8 @@ A self-sufficiency and first aid app for a group of households, based on UK guid
 | `long.js` | Long-term skills, the day-by-day tracker and crops |
 | `ready.js` | "Get ready" jobs, the job rota's jobs, search words and more lessons |
 | `homes.js` | Hospitals, flood areas and routes for each home, and the map areas people can save |
-| `films.js`, `films2.js`, `films3.js` | Animations |
+| `films.js`, `films2.js`, `films3.js` | Drawn animations, for battery saver |
+| `films4.js` | The “Watch it” films, made from the 3D pictures |
 | `art/` | The pictures: big ones, small ones for lists in `art/s/`, and the house and garden in `art/house/` |
 | `pics3.js` | Which 3D picture goes with which step, and the labels drawn on top of each one |
 | `kit.js`, `props.js` | The drawing kit: people who can be posed, everyday objects, places and light |
@@ -68,7 +69,11 @@ The four card PDFs are made separately, so they don't update when the lessons, p
 
 ## The pictures
 
-The step pictures, the meals and the house on Home are 3D pictures, made for this app in [Blender](https://www.blender.org/). Berries, mushrooms and a few others are real photos. The app saves them all in the background the first time it's opened, about 33 MB, so they work with no signal. Settings shows how far it's got. Battery saver uses the simple drawings in `scene1.js` to `scene4.js` instead.
+The step pictures, the meals, the house on Home and the game’s road are 3D pictures, made for this app in [Blender](https://www.blender.org/). Berries, mushrooms and a few others are real photos. The app saves them all in the background the first time it's opened, about 43 MB, so they work with no signal. Settings shows how far it's got. Battery saver uses the simple drawings in `scene1.js` to `scene4.js` instead.
+
+The “Watch it” films use the same pictures with a slow camera move. 49 of the actions really move, like chest compressions and the recovery position: each is a still picture and a sheet of frames in `src/art/c/`. `films4.js` says which steps use them, how they move, and what's written on top. The drawn films in `films.js`, `films2.js` and `films3.js` are for battery saver.
+
+The road in the game is built from layers in `src/art/road/`: skies, hills for each season, the places on the way, and walking strips of eight frames. `trail.js` puts them together.
 
 Changing a drawing doesn't change its picture. To go back to the drawing for one step, take its line out of `i` in `pics3.js`.
 
