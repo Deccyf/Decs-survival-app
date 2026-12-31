@@ -252,7 +252,7 @@ class Folk(Person):
             for q_ in(1,-1): hd|=np.linalg.norm((V0[:NB]-np.array([q_*.98,7.15,.12]))*np.array([1.,.75,1.]),axis=1)<.40
         for o in cl: bpy.data.objects.remove(o)
         f=~hd[F].all(1);hr=L.get('hair') if not L.get('hijab') else None
-        if headless: f&=~((WG[:NB,[BI[b] for b in ('head','neck03','neck02','jaw')]].sum(1)>.5)[F].any(1))
+        if headless: f&=~((WG[:NB,[BI[b] for b in ('head','neck03','neck02','jaw')]].sum(1)>.5)[F].any(1))&~(V0[F].mean(1)[:,1]>6.1)
         o=S.mesh(s.P,F[f],skin(L['skin'],male,L.get('blue',0),L.get('flush',0),L.get('old',0),scalp=L.get('hc') if hr and not headless else None),UV0,T[f],sub=2 if not quick else 1,name='body')
         if hr and not headless:
             q,w=scalpmask();v=np.zeros(NB);n_=np.zeros(NB);[np.add.at(v,F[q][:,i],w) for i in range(4)];[np.add.at(n_,F[q][:,i],1) for i in range(4)];v=v/np.maximum(n_,1)*{'baby':.35,'fade':.85,'grey':.35}.get(hr,.7);u=np.unique(F[f]);a=o.data.color_attributes.new('scalp','FLOAT_COLOR','POINT');c=np.stack([v[u]]*3+[np.ones(len(u))],1);a.data.foreach_set('color',c.astype(np.float32).ravel())
