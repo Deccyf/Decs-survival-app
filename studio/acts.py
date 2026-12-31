@@ -200,7 +200,7 @@ def wrapband(s,p,a,b,mat=None,off=.0035,ridges=9,thick=.0015,part='.R'):
     return s.mesh(V,G,mat or scanned('waffle_pique_cotton',.05,tint='#f3efe4'),uv,G,solid=thick)
 def beanie(s,p,c='#a8583f',low=7.36):
     """a knitted hat with a turned-up brim"""
-    p.look={**p.look,'hair':None};m=fabric(c,'knit',uvtile=7);f=lambda C,a: (C[:,1]>low+a+.20*np.clip(C[:,2],-.6,1.2))&(C[:,1]>7.0);F,T=GR['body'];C=V0[:NB][F].mean(1);p.cut(lambda C:f(C,0),.16*p.unit,m,it=3,thick=.004);p.cut(lambda C:f(C,0)&~f(C,.52),.25*p.unit,m,it=1,thick=.006)
+    p.look={**p.look,'hair':None};m=fabric(c,'knit',uvtile=7);f=lambda C,a: (C[:,1]>low+a+.20*np.clip(C[:,2],-.6,1.2))&(C[:,1]>7.0);F,T=GR['body'];C=V0[:NB][F].mean(1);q=.55 if p.h<.8 else 1;p.cut(lambda C:f(C,0),.16*p.unit*q,m,it=3,thick=.004*q);p.cut(lambda C:f(C,0)&~f(C,.52),.25*p.unit*q,m,it=1,thick=.006*q)
 def tweezers(s,tip,d,side,L=.10,gap=.0016,m=None):
     d=nrm(d);sd=nrm(A(side)-d*(A(side)@d));tip=A(tip,float);m=m or flat('#c6cacd',.2,metal=1)
     for q in(-1,1):

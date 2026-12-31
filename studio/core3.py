@@ -3,9 +3,18 @@ from acts import *
 from core1 import lay
 from core2 import fore,bench,blanket,tuck,inbed,lathe_to,tapscene,handunder,CLEAN,press_
 from core4 import biro,steam,bottle,desk
+def swaddle(s,b,c,floor):
+    """a blanket wrapped snugly round a newborn: a smooth bundle, wide at the shoulders, narrow at the feet, with the edge folded across"""
+    h=b.h;X=nrm((b.X if hasattr(b,'X') else A([1.,0,0]))*[1,0,1]);Z=np.cross(X,UPV);n0=b.at('neck01');L=h*.66;n=72;M=60;t=np.linspace(0,1,M);prof=np.interp(t,[0,.03,.09,.20,.38,.60,.80,.92,.975,1.],[.098,.116,.140,.156,.153,.137,.112,.088,.060,.004])*h;prof=ndi.gaussian_filter1d(prof,1.2);prof[-1]=.002*h;hk=np.interp(t,[0,.2,.6,1],[.80,.76,.78,.80]);c0=n0*[1,0,1]+X*h*.015;cy=np.interp(t,[0,.12,.35,1.],[n0[1],floor+prof[8]*hk[8]+.004*h,0,0]);V=[];a=np.linspace(0,2*np.pi,n,endpoint=False);rs=np.random.RandomState(4)
+    for i,x in enumerate(t):
+        r=prof[i];ry=r*hk[i];w=np.clip((x-.05)/.12,0,1);w=w*w*(3-2*w);y=(floor+ry)*w+(n0[1])*(1-w)
+        for q in a:
+            fold=(q-(2.35-2.0*x))%(2*np.pi);e=.0125*h*(1/(1+np.exp(-(fold-.05)*26)))*np.exp(-fold*.55)*np.clip((1-x)*8,0,1);wr=.0045*h*(np.sin(q*2+x*21)+.7*np.sin(q*3-x*33+1.))*np.clip(np.sin(q),0,1)**.5+.0035*h*np.sin(x*46+1.7*np.sin(q*2))*np.clip(1-abs(x-.16)*7,0,1);R=1+(e+wr)/max(r,1e-4)*(r>.03*h);sy=np.sin(q);V.append(c0+X*(x*L)+Z*(math.cos(q)*r*R)+UPV*(y+ (sy if sy>0 else sy*.96)*ry*R))
+    i=np.arange(n);F=np.concatenate([np.stack([k*n+(i+1)%n,k*n+i,(k+1)*n+i,(k+1)*n+(i+1)%n],1) for k in range(M-1)]);uv=np.stack([np.tile(a/(2*np.pi)*.5,M),np.repeat(t*L,n)],1);s.mesh(V,F,scanned('waffle_pique_cotton',.16,tint=c,vec='Object') if 0 else blankmat(c,.25),uv,F,sub=1)
+    P=[c0+X*(.012*h+.010*h*math.sin(q*2))+Z*(math.cos(q)*prof[1]*.98)+UPV*(n0[1]+math.sin(q)*prof[1]*hk[0]*.98) for q in a];tube(s,P+[P[0]],np.array([h*(.017+.004*math.sin(3*q)) for q in a]+[h*.017]),blankmat(c,.25),14)
 def swaddled(s,at,yaw=0,c='#e9dcc0',hat='#8fb0c4',skin='#e9b594',tilt=0,face='closed',look=0):
     """a newborn wrapped up, lying on its back with the head to the left"""
-    b=baby(s,skin=skin,face=face,h=.54);babysup(b,(at[0],0,at[2]),yaw,at[1],tilt);tuckin(b);cocoon(s,b,blankmat(c,.25),top=6.05,off=.014,blur=.018,vox=.007,wr=.0035,seed=2,close=11);f=~(WG[:NB,[BI[q] for q in ('head','neck03','neck02','jaw')]].sum(1)>.5);b.look={**b.look,'top':None,'tr':None};b.dress(shoes=False,sim=False,hide=f&(V0[:NB,1]<6.4));hat and beanie(s,b,hat);return b
+    b=baby(s,skin=skin,face=face,h=.54);babysup(b,(at[0],0,at[2]),yaw,at[1],tilt);tuckin(b);swaddle(s,b,c,at[1]);f=~(WG[:NB,[BI[q] for q in ('head','neck03','neck02','jaw')]].sum(1)>.5);b.look={**b.look,'top':None,'tr':None};b.dress(shoes=False,sim=False,hide=f&(V0[:NB,1]<6.4));hat and beanie(s,b,hat);return b
 def water_edge(s): pass
 @pic('buoy@drown')
 def _(s,L):
@@ -192,7 +201,7 @@ def hastarget(n):
     import glob;return bool(glob.glob('/home/claude/ext/mpfb2/**/'+n+'.target*',recursive=True))
 @pic('cupbaby@off-birth',sub=2)
 def _(s,L):
-    s.cam((-.04,.62,.36),(-.05,.085,-.01),44);living(s,1,sofa=False,win=None,tab=False,plant=False,pic=False);folded(s,(-.02,.0,.0),3,.80,.52,.035,'#e9e4d8',1);b=swaddled(s,(-.24,.035,.0),0,'#d9c39a',None);k=b.lm('crown') if 0 else b.at('head');h=grown(s,'liv').kneel((-.12,0,-.52),2,lean=66,up=.55);oc=b.at('head');bring(h,{'R':oc,'L':oc+A([.15,0,0])},.90,.9);h.hand('R',b.at('head')+A([-.045,-.030,-.035]),A([.25,-.30,.90]),A([.55,.80,.25]),None,'hold',palmk=.95);h.hand('L',b.at('neck01')+A([.10,.088,-.02]),A([-.35,-.25,.9]),-UPV,None,'hold',palmk=.85);h.go();h.dress(headless=True);L.tag((146,122),'Support, don’t pull',10.5)
+    s.cam((-.04,.62,.36),(-.05,.085,-.01),44);living(s,1,sofa=False,win=None,tab=False,plant=False,pic=False);folded(s,(-.02,.0,.0),3,.80,.52,.035,'#e9e4d8',1);b=swaddled(s,(-.24,.035,.0),0,'#d9c39a',None);k=b.lm('crown') if 0 else b.at('head');h=grown(s,'liv').kneel((-.12,0,-.52),2,lean=66,up=.55);oc=b.at('head');bring(h,{'R':oc,'L':oc+A([.15,0,0])},.90,.9);h.hand('R',b.at('head')+A([-.045,-.030,-.035]),A([.25,-.30,.90]),A([.55,.80,.25]),None,'hold',palmk=.95);h.hand('L',b.at('neck01')+A([.125,.092,-.012]),A([-.42,-.12,.9]),A([.05,-1,.15]),None,'flat',curl=((14,16,18,20),7,(12,4,8)),palmk=.75);h.go();h.dress(headless=True);L.tag((146,122),'Support, don’t pull',10.5)
 @pic('chest@off-birth')
 def _(s,L):
     s.cam((-.25,1.32,1.0),(.0,.90,-.48),42);sofa1(s,None,1);v=grown(s,'nia',face=('down','smile')).sit((.0,.42,-.58),6,lean=-18,head=(4,26,0));newborn_on(s,v,skin='#a8744f')
@@ -201,6 +210,6 @@ def newborn_on(s,v,skin='#f0c5a0',c='#e9dcc0',hat='#8fb0c4'):
 @pic('cord@off-birth',sub=2)
 def _(s,L):
     s.cam((.06,.46,.50),(.02,.06,.0),44);living(s,1,sofa=False,win=None,tab=False,plant=False,pic=False);folded(s,(-.02,.0,.0),3,.90,.56,.035,'#b7c7c9',1);b=swaddled(s,(-.32,.035,-.02),0,'#e9dcc0');c=b.lm('navel');P=[];q0=A([c[0]+.02,c[1]+.012,c[2]+.05]);cc=curve([q0,q0+A([.05,.012,.04]),A([.14,.050,.12]),A([.26,.045,.06]),A([.36,.045,-.03]),A([.50,.045,.05])],160)
-    cr=flat('#c9b9c9',.22,coat=.8,sss=.4);tube(s,cc,.0072,cr,16);k=np.linspace(0,1,160);T=np.gradient(cc,axis=0);X=np.cross(T,UPV);X/=np.linalg.norm(X,axis=1)[:,None];Y=np.cross(X,T);Y/=np.linalg.norm(Y,axis=1)[:,None]
-    for ph,col in((0,'#8a4a68'),(np.pi,'#a89ab8')): tube(s,cc+X*.0052*np.cos(k*60+ph)[:,None]+Y*.0052*np.sin(k*60+ph)[:,None],.0040,flat(col,.22,coat=.8,sss=.4),12)
+    cr=flat('#d9cbd2',.22,coat=.8,sss=.5);tube(s,cc,.0072,cr,16);k=np.linspace(0,1,160);T=np.gradient(cc,axis=0);X=np.cross(T,UPV);X/=np.linalg.norm(X,axis=1)[:,None];Y=np.cross(X,T);Y/=np.linalg.norm(Y,axis=1)[:,None]
+    for ph,col in((0,'#b88a9c'),(np.pi,'#c3bccb')): tube(s,cc+X*.0052*np.cos(k*46+ph)[:,None]+Y*.0052*np.sin(k*46+ph)[:,None],.0040,flat(col,.22,coat=.8,sss=.4),12)
     L.tag((146,22),'Don’t cut or tie',11.5)
