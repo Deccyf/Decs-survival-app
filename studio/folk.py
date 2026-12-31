@@ -162,6 +162,7 @@ def shoemat(c):   # keeps the laces, seams and sole of the real shoe, in a plain
 # ---- the whole person
 FACE={'closed':[('eye-left-closure',1.),('eye-right-closure',1.)],'down':[('eye-left-closure',.5),('eye-right-closure',.5)],'open':[('mouth-open',.75)],'talk':[('mouth-open',.35)],'worry':[('eyebrows-left-inner-up',.9),('eyebrows-right-inner-up',.9),('mouth-depression',.45)],'smile':[('mouth-corner-puller',.6)],'focus':[('eyebrows-left-down',.35),('eyebrows-right-down',.35)],'pain':[('eye-left-closure',.7),('eye-right-closure',.7),('eyebrows-left-down',.8),('eyebrows-right-down',.8),('mouth-retraction',.6),('mouth-open',.2)],'cry':[('eye-left-closure',.75),('eye-right-closure',.75),('eyebrows-left-inner-up',1.),('eyebrows-right-inner-up',1.),('mouth-open',.8),('mouth-depression',.5)]}
 CURL={'flat':((9,12,12,14),2,(8,6,8)),'relax':((20,24,28,32),1,(10,8,14)),'fist':((82,84,86,88),0,(38,26,42)),'two':((6,6,95,98),4,(42,34,48)),'grip':((52,55,58,62),0,(34,10,24)),'hold':((36,38,40,44),1,(24,0,16)),'point':((4,84,88,90),0,(40,34,46)),'open':((4,4,4,6),6,(0,-8,2)),'pinch':((44,48,52,56),1,(40,22,26))}
+PEOPLE=[]
 class Folk(Person):
     def __init__(s,S,look,height=1.72,face=(),name=''):
         sp=dict(look.get('body',{}));sp.setdefault('sex',look.get('sex',.5));sp.setdefault('age',look.get('age',.5));t=lin(hx(look['skin'])).mean();rc='african' if t<.12 else 'caucasian';sp.setdefault('race',{'african':1.} if t<.12 else {'african':.5,'caucasian':.5} if t<.24 else {'asian':.4,'caucasian':.6} if t<.36 else {'caucasian':1.});more=dict(sp.get('more',{}))
@@ -170,7 +171,7 @@ class Folk(Person):
             for a,b in FACE[n]: q=f'expression/units/{rc}/{a}';more[q]=max(more.get(q,0),b*k)
         rs=np.random.RandomState(int(hashlib.md5(repr((look['skin'],look.get('hc'),look.get('hair'))).encode()).hexdigest()[:8],16))
         for q in ('head/head-oval','head/head-round','head/head-square','chin/chin-width-incr','nose/nose-width1-incr','nose/nose-scale-vert-incr'): more.setdefault(q,rs.uniform(0,.4))
-        sp['more']=more;sp.setdefault('weight',.5+rs.uniform(-.05,.12));super().__init__(sp);s.S=S;s.look=look;k=height/s.h;s.V=s.V*k;s.J=s.J*k;s.T=s.T*k;s.y0*=k;s.h=height;s.unit=k;s.hs=float(np.linalg.norm(s.V[LI['crown']]-s.V[LI['chin']])/np.linalg.norm(V0[LI['crown']]-V0[LI['chin']]));s.rs=rs;s.G={};s.root=np.array([0,s.j('root')[1]-s.y0,0])
+        sp['more']=more;sp.setdefault('weight',.5+rs.uniform(-.05,.12));super().__init__(sp);s.S=S;s.look=look;k=height/s.h;s.V=s.V*k;s.J=s.J*k;s.T=s.T*k;s.y0*=k;s.h=height;s.unit=k;s.hs=float(np.linalg.norm(s.V[LI['crown']]-s.V[LI['chin']])/np.linalg.norm(V0[LI['crown']]-V0[LI['chin']]));s.rs=rs;s.G={};s.root=np.array([0,s.j('root')[1]-s.y0,0]);PEOPLE.append(s)
     def go(s): s.pose(s.G,s.root);s.tree=None;return s
     def fit(s,fn,x0,step,n=160):
         """tries poses until fn (a distance) is as small as it gets"""

@@ -41,7 +41,7 @@ def _(s,L):
 def _(s,L): pass
 @pic('airway@check',sub=2)
 def _(s,L):
-    s.cam((-.45,.52,.88),(-.70,.17,.06),44);living(s,0,sofax=-1.9);v=lay(s,'max',tilt=26,face=('closed',('talk',.6)));h=grown(s,'dee',face=('down','focus'));b=v.lm('brow');c=v.lm('chin');kneelto(h,(-.98,0,-.24),34,{'R':b,'L':c},(0,8,0),50);h.hand('R',b+A([-.015,.014,.0]),A([.25,-.12,.95]),-UPV,A([-.8,.1,-.3]),'flat',palmk=.6);h.hand('L',c+A([.030,.0,-.015]),A([-.85,.10,.45]),A([-.5,.5,0]),A([.7,-.6,-.3]),'two',palmk=1.05);h.go();v.dress();h.dress();L.arrow(c+A([.07,.05,.05]),c+A([-.0,.16,.05]))
+    s.cam((-.45,.52,.88),(-.70,.17,.06),44);living(s,0,sofax=-1.9);v=lay(s,'max',tilt=mv('tilt',26),face=('closed',('talk',.6)));h=grown(s,'dee',face=('down','focus'));b=v.lm('brow');c=v.lm('chin');kneelto(h,(-.98,0,-.24),34,{'R':b,'L':c},(0,8,0),50);h.hand('R',b+A([-.015,.014,.0]),A([.25,-.12,.95]),-UPV,A([-.8,.1,-.3]),'flat',palmk=.6);h.hand('L',c+A([.030,.0,-.015]),A([-.85,.10,.45]),A([-.5,.5,0]),A([.7,-.6,-.3]),'two',palmk=1.05);h.go();v.dress();h.dress();L.arrow(c+A([.07,.05,.05]),c+A([-.0,.16,.05]))
 @pic('listenlie@check','listenlie@bleed','listenlie@allergy','listenlie@gas','listenlie@shock','listenlie@off-cold')
 def _(s,L):
     s.cam((.20,1.05,1.95),(-.42,.36,-.05),36);living(s,3,sofax=-1.7,win=1.1);v=grown(s,'eve',face='closed').lie((-.95,0,.12),0,14);h=grown(s,'amir',face=('focus',));listen(h,v,gap=.07);v.dress();h.dress()
@@ -52,7 +52,7 @@ def _(s,L):
     s.cam((.0,.95,1.45),(-.22,.30,-.05),36);living(s,1,sofax=-1.5);v=kid(s);h=grown(s,'mei',face=('talk','worry'));tapsh(h,v,dist=.20,side=-.06);v.dress();h.dress();L.say((152,24),'Hello?',h.lm('mouth')+A([.05,0,0]),14)
 @pic('airc@child-cpr',sub=2)
 def _(s,L):
-    s.cam((-.12,.46,.78),(-.36,.12,.05),44);living(s,1,sofax=-1.7);v=kid(s,tilt=4);h=grown(s,'mei',face=('down','focus'));b=v.lm('brow');c=v.lm('chin');kneelto(h,(-.60,0,-.24),34,{'R':b,'L':c},(0,8,0),50);h.hand('R',b+A([-.01,.012,.0]),A([.25,-.12,.95]),-UPV,A([-.8,.1,-.3]),'flat',palmk=.6);h.hand('L',c+A([.018,-.004,-.01]),A([-.85,.10,.45]),A([-.5,.5,0]),A([.7,-.6,-.3]),'two',palmk=1.08);h.go();v.dress();h.dress();L.tag((112,122),'Lift the chin gently',10)
+    s.cam((-.12,.46,.78),(-.36,.12,.05),44);living(s,1,sofax=-1.7);v=kid(s,tilt=mv('tilt',4));h=grown(s,'mei',face=('down','focus'));b=v.lm('brow');c=v.lm('chin');kneelto(h,(-.60,0,-.24),34,{'R':b,'L':c},(0,8,0),50);h.hand('R',b+A([-.01,.012,.0]),A([.25,-.12,.95]),-UPV,A([-.8,.1,-.3]),'flat',palmk=.6);h.hand('L',c+A([.018,-.004,-.01]),A([-.85,.10,.45]),A([-.5,.5,0]),A([.7,-.6,-.3]),'two',palmk=1.08);h.go();v.dress();h.dress();L.tag((112,122),'Lift the chin gently',10)
 @pic('listen@child-cpr',sub=2)
 def _(s,L):
     s.cam((.52,.52,.95),(-.28,.20,-.02),40);living(s,1,sofax=-1.6);v=kid(s,tilt=4);h=grown(s,'mei',face=('focus',));listen(h,v,dist=.18);v.dress();h.dress();L.tag((160,20),'10 seconds',12)
@@ -78,7 +78,7 @@ def _(s,L):
     h.hand('L',ft+A([.030,.0,-.005]),A([-.65,-.25,.7]),A([-1,-.1,0]),A([.6,-.5,-.5]),'two',palmk=1.0);h.hand('R',A([-.16,.035,-.20]),A([-.2,-.1,.9]),-UPV,None,'flat');h.go();dressbaby(b);h.dress();L.say((44,24),'Hello?',h.lm('mouth')+A([-.05,0,0]),13)
 @pic('airb@baby-cpr',sub=2)
 def _(s,L):
-    s.cam((.02,.34,.62),(-.19,.085,.03),46);living(s,3,sofax=-1.6);mat_(s);b=bb(s,y=.02,tilt=0);h=grown(s,'liv',face=('down','focus'));q=b.lm('brow');c=b.lm('chin');kneelto(h,(-.36,0,-.32),28,{'R':q,'L':c},(0,8,0),55);h.hand('R',q+A([-.01,.012,-.01]),A([.3,-.1,.95]),-UPV,A([-.8,.1,-.3]),'flat',palmk=.72);h.hand('L',c+A([.010,-.004,-.004]),A([-.8,.05,.55]),A([-.5,.5,0]),A([.7,-.6,-.3]),'point',palmk=1.12);h.go();dressbaby(b);h.dress();L.tag((112,122),'Keep the head level',10)
+    s.cam((.02,.34,.62),(-.19,.085,.03),46);living(s,3,sofax=-1.6);mat_(s);b=bb(s,y=.02,tilt=mv('tilt',0));h=grown(s,'liv',face=('down','focus'));q=b.lm('brow');c=b.lm('chin');kneelto(h,(-.36,0,-.32),28,{'R':q,'L':c},(0,8,0),55);h.hand('R',q+A([-.01,.012,-.01]),A([.3,-.1,.95]),-UPV,A([-.8,.1,-.3]),'flat',palmk=.72);h.hand('L',c+A([.010,-.004,-.004]),A([-.8,.05,.55]),A([-.5,.5,0]),A([.7,-.6,-.3]),'point',palmk=1.12);h.go();dressbaby(b);h.dress();L.tag((112,122),'Keep the head level',10)
 @pic('listb@baby-cpr',sub=2)
 def _(s,L):
     s.cam((.44,.46,.86),(-.14,.17,-.02),40);living(s,3,sofax=-1.6);mat_(s);b=bb(s,y=.02);h=grown(s,'liv',face=('focus',));listen(h,b,dist=.17);dressbaby(b);h.dress();L.tag((160,20),'10 seconds',12)

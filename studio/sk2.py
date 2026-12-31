@@ -21,13 +21,13 @@ def hall(s,v=0,back=-1.2,night=True):
     living(s,v,back=back,sofa=False,win=None,tab=False,plant=False,pic=False,night=night)
 @pic('crawl@sk-fire',spp=20)
 def _(s,L):
-    s.cam((.25,.62,2.55),(.0,.62,-.3),36);hall(s,5,night=False);door(s,-.95,-1.17);smoke(s,1.0,2.6,2.6);h=grown(s,'amir',face=('worry',));kneelto(h,(-.10,0,-.15),-84,{'L':A([-.60,.03,-.32]),'R':A([-.52,.03,.04])},(0,-34,0),70,.9,.10,1.0,0,96);h.hand('L',A([-.62,.03,-.32]),A([-1,0,.1]),-UPV,None,'flat');h.hand('R',A([-.50,.03,.04]),A([-1,0,-.1]),-UPV,None,'flat');h.go();h.dress();L.tag((50,18),'Clean air is low',10.5)
+    s.cam((.25,.62,2.55),(.0,.62,-.3),36);hall(s,5,night=False);door(s,-.95,-1.17);smoke(s,1.0,2.6,2.6);h=grown(s,'amir',face=('worry',));X_=mv('x');la,ra=X_+mv('al'),X_-mv('al');lu,ru=.05*max(0,mv('lu')),.05*max(0,-mv('lu'));kneelto(h,(-.10+X_,0,-.15),-84,{'L':A([-.60+X_,.03,-.32]),'R':A([-.52+X_,.03,.04])},(0,-34,0),70,.9,.10,1.0,0,96);h.hand('L',A([-.62+la,.03+lu,-.32]),A([-1,0,.1]),-UPV,None,'flat');h.hand('R',A([-.50+ra,.03+ru,.04]),A([-1,0,-.1]),-UPV,None,'flat');h.go();h.dress();L.tag((50,18),'Clean air is low',10.5)
 @pic('feel@sk-fire',sub=2)
 def _(s,L):
     s.cam((-.62,1.42,-.28),(-.08,1.27,-1.12),44);hall(s,0,night=False);door(s,-.02,-1.17);h=grown(s,'dee',face=('worry',)).stand((.40,0,-.52),205);p=A([-.13,1.26,-1.128]);bring(h,{'R':p},.95,.3);h.hand('R',p+A([0,0,.012]),nrm(A([-.25,.95,0])),A([0,0,1]),None,'flat');h.go();h.dress(headless=True);L.tag((52,122),'Back of your hand',11);lp=s.point((-.02,.06,-1.12),2.5,(1,.45,.12),.05)
 @pic('shut@sk-fire','shut@sk-fallout')
 def _(s,L):
-    s.cam((.30,1.25,1.75),(-.05,.98,-.75),38);hall(s,1,night=False);k,n=door(s,-.30,-1.17,open_=-34);h=grown(s,'dee',face=('worry','down')).stand((.42,0,-.38),225,lean=8,step=.35);bring(h,{'R':k+n*.04},.97,.3);h.hand('R',k+n*.045+A([-.03,0,0]),nrm(A([-.8,-.2,-.4])),nrm(-n),None,'grip',palmk=.7);h.go();h.dress();s.box((-.30,1.03,-1.19),(.86,2.05,.01),flat('#1b1c1e',.9))
+    s.cam((.30,1.25,1.75),(-.05,.98,-.75),38);hall(s,1,night=False);k,n=door(s,-.30,-1.17,open_=mv('open',-34));h=grown(s,'dee',face=('worry','down')).stand((.42,0,-.38),225,lean=8,step=.35);bring(h,{'R':k+n*.04},.97,.3);h.hand('R',k+n*.045+A([-.03,0,0]),nrm(A([-.8,-.2,-.4])),nrm(-n),None,'grip',palmk=.7);h.go();h.dress();s.box((-.30,1.03,-1.19),(.86,2.05,.01),flat('#1b1c1e',.9))
 @pic('seal@sk-fire',sub=1)
 def _(s,L):
     s.cam((.45,.72,.85),(-.03,.30,-1.0),42);hall(s,2,night=False);door(s,-.05,-1.17,c='#d8d2c4');[roll(s,(-.50+i*.0,.045+.0*i,-1.10),(.42,.045,-1.10),.050,blankmat('#7f97ab')) for i in(0,)];heap(s,(.10,.0,-1.02),.20,.10,'#c8a05a',3);h=grown(s,'joy',face=('down','worry')).kneel((.52,0,-.62),232,lean=44,head=(0,8,0),up=.60);T={'R':A([.10,.10,-1.06]),'L':A([.30,.09,-1.05])};bring(h,T,.95,.5);h.hand('R',T['R'],nrm(A([-.6,-.3,-.7])),-UPV,None,'relax');h.hand('L',T['L'],nrm(A([-.5,-.3,-.8])),-UPV,None,'relax');h.go();h.dress();L.tag((52,20),'Block the gap',12)
@@ -37,7 +37,7 @@ def _(s,L):
     s.cam((1.35,1.25,3.0),(-.05,1.32,-.45),36);living(s,5,back=-1.55,sofa=False,win=None,tab=False,plant=False,pic=False,night=False);w=scanned('WoodFloor040',.9);wh=flat('#eceae3',.4,coat=.1);n=11
     for i in range(n): x=.95-i*.255;y=.185*(i+1);s.box((x-.02,y-.016,-1.05),(.29,.032,.96),w,bevel=.006);s.box((x-.13+.12,y-.10,-1.05),(.02,.17,.94),wh)
     s.mesh([[1.08,0,-.555],[-1.9,0,-.555],[-1.9,2.17,-.555],[1.08,.02,-.555]],[[0,1,2,3]],wh,smooth=False,solid=.03);[tube(s,[(.80-i*.255,.185*(i+2)-.05,-.56),(.80-i*.255,.185*(i+2)+.80,-.56)],.013,wh,12) for i in range(n-1)];tube(s,[(1.0,.92,-.56),(-1.75,.92+.185*10.8,-.56)],.028,w,16);wt=WAT();s.mesh([[-5,.14,-1.5],[5,.14,-1.5],[5,.14,5],[-5,.14,5]],[[3,2,1,0]],wt,smooth=False)
-    h=grown(s,'dee',face=('worry',)).stand((.02,.185*4,-1.02),262,lean=8,head=(40,0,0),step=.55);c=child(s,face=('worry',),skin='#c98d63',hc='#2b1c14',h=1.0,age=.08).stand((-.52,.185*6,-1.02),262,lean=6,step=.45);h.hand('L',c.lm('back')+A([.02,.02,0]),None,A([-1,0,0]),None,'flat');h.go();h.dress(floor=None);c.dress(floor=None)
+    h=grown(s,'dee',face=('worry',)).stand((.02+mv('st')*-.255,.185*(4+mv('st')),-1.02),262,lean=8,head=(40,0,0),step=mv('sp',.55));c=child(s,face=('worry',),skin='#c98d63',hc='#2b1c14',h=1.0,age=.08).stand((-.52+mv('st')*-.255,.185*(6+mv('st')),-1.02),262,lean=6,step=mv('sp',.55)*.82);h.hand('L',c.lm('back')+A([.02,.02,0]),None,A([-1,0,0]),None,'flat');h.go();h.dress(floor=None);c.dress(floor=None)
 def WAT(c=(.10,.11,.09)):
     m=Mat('fw');m.I['Base Color'].default_value=(*c,1);m.I['Roughness'].default_value=.05;m.L(m.bump(m.noise(3.5,4),.5,.02),m.I['Normal']);return m.m
 @pic('dark@sk-power',spp=22)

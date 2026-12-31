@@ -1,6 +1,11 @@
 # First aid actions, posed so that hands and faces meet the right place on the other person
 from sets import *
 A=np.array
+MVP={}
+from folk import PEOPLE
+def mv(k,d=0.):
+    """a number that changes from frame to frame in a moving picture; its usual value in a still"""
+    return MVP.get(k,d)
 def armlen(h): return np.linalg.norm(h.j('lowerarm01.L')-h.j('upperarm01.L'))+np.linalg.norm(h.j('wrist.L')-h.j('lowerarm01.L'))
 def flatdir(yaw): return A([math.sin(math.radians(yaw)),0,math.cos(math.radians(yaw))])
 def over(h,c,yaw=0,dist=.26,reach=1.03,head=(0,14,0),plumb=.8,lean0=40,up0=.93,floor=0,side=0,knees=.10,maxlean=78):
@@ -116,10 +121,10 @@ def sink(s,x=0,z=0,y=0,w=.52,d=.40,h=.19,hot=False,run=True,to=None,wall='#b9c4c
     return e
 def stream(s,a,y1,r=.0065):
     a=A(a);L=a[1]-y1;n=60;w=flat('#eaf6fb',.02,trans=1.,ior=1.33) if 'ior' in flat.__code__.co_varnames else flat('#eaf6fb',.02,trans=1.);rs=np.random.RandomState(2);T=np.linspace(0,1,n);j=np.linspace(0,2*np.pi,20,endpoint=False);V=[]
-    for t in T: k=r*(1-.35*t**.5)*(1+.10*math.sin(t*38)+.05*math.sin(t*91));V+=[a+A([math.cos(q)*k*(1+.12*math.sin(3*q+t*20)),-L*t,math.sin(q)*k]) for q in j]
+    for t in T: k=r*(1-.35*t**.5)*(1+.10*math.sin(t*38-mv('ph')*6.283)+.05*math.sin(t*91-mv('ph')*12.566));V+=[a+A([math.cos(q)*k*(1+.12*math.sin(3*q+t*20)),-L*t,math.sin(q)*k]) for q in j]
     i=np.arange(20);s.mesh(V,np.concatenate([np.stack([q*20+i,q*20+(i+1)%20,(q+1)*20+(i+1)%20,(q+1)*20+i],1) for q in range(n-1)]),w)
 def splash(s,at,p=None,R=.03,n=40,seed=0,up=(0,1,0)):
-    rs=np.random.RandomState(seed);w=flat('#eaf6fb',.02,trans=1.);a=np.linspace(0,2*np.pi,10,endpoint=False)
+    rs=np.random.RandomState(seed+int(round(mv('ph')*12))*7);w=flat('#eaf6fb',.02,trans=1.);a=np.linspace(0,2*np.pi,10,endpoint=False)
     for _ in range(n):
         q=A(at)+A([rs.normal()*R,abs(rs.normal())*R*.5,rs.normal()*R]);k=rs.uniform(.0008,.0030);ball(s,q,k,w)
 def ball(s,c,r,m,sq=(1,1,1),n=10):

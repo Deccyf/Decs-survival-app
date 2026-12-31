@@ -44,7 +44,7 @@ def press_(s,a,n,off=.018,sd='R',q=.012):
 def skinat(p,x,z,sd='R'): return A([x,p.top_at(x,z,.03),z])
 @pic('press@bleed','press@off-bone','press@off-wound','press@head',sub=2)
 def _(s,L):
-    s.cam((.14,.44,.72),(-.03,.09,-.04),42);bench(s);v,el,wr=fore(s,'tom',-.30,.045);c=(el+wr)/2+A([.03,0,0]);c[1]=v.top_at(c[0],c[2],.03);dressing(s,c,UPV,(0,0,-1),.13,.11,.022);a=across(s,'dee',.04,-.44,.42,22);press_(s,a,(c,UPV),.022+.012);v.dress(floor=None);a.dress(floor=None)
+    s.cam((.14,.44,.72),(-.03,.09,-.04),42);bench(s);v,el,wr=fore(s,'tom',-.30,.045);c=(el+wr)/2+A([.03,0,0]);c[1]=v.top_at(c[0],c[2],.03);MVP.get('wound') and patch(s,v,c,.020,'#8d1a14',seed=1);dressing(s,c+A([0,mv('up'),0]),UPV,(0,0,-1),.13,.11,.022);a=across(s,'dee',.04,-.44,.42,22);press_(s,a,(c+A([0,mv('up'),0]),UPV),.022+.012);v.dress(floor=None);a.dress(floor=None)
 @pic('shard@bleed',sub=2)
 def _(s,L):
     s.cam((.10,.40,.66),(-.03,.06,-.03),44);bench(s);v,el,wr=fore(s,'tom',-.32,.045);c=(el+wr)/2+A([.02,0,0]);c[1]=v.top_at(c[0],c[2],.03);patch(s,v,c,.020,'#8d1a14',seed=1);blood(s,c+A([0,.0006,.004]),.007,seed=3)
@@ -86,11 +86,11 @@ def filmsheet(s,v,c,f):
     X=np.linspace(c[0]-.105,c[0]+.105,64);Z=np.linspace(c[2]-.072,c[2]+.070,54);Y=np.zeros((len(Z),len(X)));P=v.P[:NB]
     for a,z in enumerate(Z):
         for b,x in enumerate(X): q=ray(v,x,z);Y[a,b]=q[1] if q is not None and q[1]<c[1]+.03 else .002
-    Y=ndi.gaussian_filter(np.maximum(Y,ndi.gaussian_filter(Y,3.0)*1.0),1.2);bk=np.clip((c[2]-.030-Z)/.042,0,1)[:,None];Y=np.maximum(Y,(c[1]+.012)*bk+Y*(1-bk))+.0022;rs=np.random.RandomState(2);w=ndi.gaussian_filter(rs.normal(size=Y.shape),(1.2,4))*.006+ndi.gaussian_filter(rs.normal(size=Y.shape),(5,1.1))*.004;Y=Y+np.abs(w);XX,ZZ=np.meshgrid(X,Z);i=np.arange(XX.size).reshape(XX.shape);s.mesh(np.stack([XX,Y,ZZ],-1).reshape(-1,3),np.stack([q.ravel() for q in(i[1:,:-1],i[1:,1:],i[:-1,1:],i[:-1,:-1])],1),f,sub=1)
+    Y=ndi.gaussian_filter(np.maximum(Y,ndi.gaussian_filter(Y,3.0)*1.0),1.2);bk=np.clip((c[2]-.030-Z)/.042,0,1)[:,None];Y=np.maximum(Y,(c[1]+.012)*bk+Y*(1-bk))+.0022;u_=mv('up');Y=np.maximum(Y,(c[1]+u_*(.75+.45*np.clip((c[2]+.03-Z)/.08,-.6,1)))[:,None]) if u_>0 else Y;rs=np.random.RandomState(2);w=ndi.gaussian_filter(rs.normal(size=Y.shape),(1.2,4))*.006+ndi.gaussian_filter(rs.normal(size=Y.shape),(5,1.1))*.004;Y=Y+np.abs(w);XX,ZZ=np.meshgrid(X,Z);i=np.arange(XX.size).reshape(XX.shape);s.mesh(np.stack([XX,Y,ZZ],-1).reshape(-1,3),np.stack([q.ravel() for q in(i[1:,:-1],i[1:,1:],i[:-1,1:],i[:-1,:-1])],1),f,sub=1)
 @pic('film@burns',sub=2)
 def _(s,L):
     s.cam((.12,.42,.66),(-.02,.05,.0),44);bench(s);v,el,wr=fore(s,'tom',-.32,.045);c=(el+wr)/2+A([.03,0,0]);c[1]=v.top_at(c[0],c[2],.03);patch(s,v,c,.032,'#c8463c',strength=.8);f=filmmat(.16,'#f4fbff');filmsheet(s,v,c,f);a=across(s,'dee',.02,-.46,.42,20)
-    for sd,q in(('L',1),('R',-1)): touch(a,sd,c+A([q*.085,.012,-.060]),nrm(A([-q*.25,-.45,.9])),nrm(A([-q*.3,-1,0])),move=sd=='L')
+    for sd,q in(('L',1),('R',-1)): touch(a,sd,c+A([q*.085,.012+mv('up')*1.15,-.060]),nrm(A([-q*.25,-.45,.9])),nrm(A([-q*.3,-1,0])),move=sd=='L')
     a.go();v.dress(floor=None);a.dress(floor=None);roll(s,(.20,.026,-.30),(.46,.026,-.20),.026,flat('#dfeaf0',.06,coat=1,trans=.25))
 # ---- a knock to the head
 @pic('wake@head','wake@ill','wake@off-infect')
@@ -156,7 +156,7 @@ def thigh(s,n='ann',yaw=0,x=0,z=-.38,**k):
     s.model('dining_chair_02',(x,0,z-.06),yaw);return grown(s,n,face=('worry','down'),**k).sit((x,.46,z),yaw,lean=4,head=(0,16,0),apart=.10)
 @pic('pen@allergy',sub=2)
 def _(s,L):
-    s.cam((.70,.74,.66),(.14,.54,-.06),50);living(s,4,sofax=-1.6,win=1.2);v=thigh(s,'ann',0,gm='tee');k_=v.at('lowerleg01.L');hp=v.at('upperleg01.L');t=hp+(k_-hp)*.52;P=v.P[:NB];q=P[(np.linalg.norm(P-t,axis=1)<.13)];d=nrm(A([.80,.60,.10]));t=q[np.argmax((q-t)@d-np.linalg.norm(np.cross(q-t,d),axis=1)*3)]+d*.013;pen(s,t,-d,1.12);v.hand('L',t+d*.100+A([.0,-.0,.034]),nrm(np.cross(d,A([0,0,1.]))*-1),A([0,.0,-1]),A([.8,-.2,-.6]),'grip',((58,60,62,64),0,(26,20,30)),.60);v.go();v.dress();L.tag((150,122),'Outer thigh',12.5);L.ring(t,13)
+    s.cam((.70,.74,.66),(.14,.54,-.06),50);living(s,4,sofax=-1.6,win=1.2);v=thigh(s,'ann',0,gm='tee');k_=v.at('lowerleg01.L');hp=v.at('upperleg01.L');t=hp+(k_-hp)*.52;P=v.P[:NB];q=P[(np.linalg.norm(P-t,axis=1)<.13)];d=nrm(A([.80,.60,.10]));t=q[np.argmax((q-t)@d-np.linalg.norm(np.cross(q-t,d),axis=1)*3)]+d*(.013+mv('away'));pen(s,t,-d,1.12);v.hand('L',t+d*.100+A([.0,-.0,.034]),nrm(np.cross(d,A([0,0,1.]))*-1),A([0,.0,-1]),A([.8,-.2,-.6]),'grip',((58,60,62,64),0,(26,20,30)),.60);v.go();v.dress();L.tag((150,122),'Outer thigh',12.5);L.ring(t,13)
 @pic('legsup@allergy','legsup@heat','legsup@hypo') 
 def _(s,L):
     s.cam((.10,1.12,2.25),(-.08,.36,-.05),36);living(s,4,sofax=-1.4,win=1.35);v=grown(s,'ann',face=('worry','down')).lie((-1.02,0,.12),0,6,legs_up=.22);a=(v.at('foot.L')+v.at('foot.R')+v.at('lowerleg01.L')+v.at('lowerleg01.R'))/4;y=v.P[:NB][np.abs(v.P[:NB,0]-a[0])<.05][:,1].min()+.01;[pillow(s,(a[0]+.03,y/2*i*.92,.12),(.50,.56),y/2*1.10,c,8*i) for i,c in enumerate(('#546b78','#c9b48a'))];h=grown(s,'joy',face=('worry','talk'));kneelto(h,(-.62,0,-.38),6,{'R':v.lm('shL')+A([.02,.06,-.02]),'L':v.lm('chest')+A([.16,.10,-.05])},(-6,14,0));h.hand('R',v.lm('shL')+A([.02,.045,-.02]),None,-UPV,None,'flat');h.hand('L',v.at('wrist.L')+A([-.04,.05,-.01]),None,-UPV,None,'hold');h.go();v.dress();h.dress()
